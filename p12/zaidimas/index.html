@@ -784,7 +784,7 @@ addEventListener('pagehide', () => { if (G.started && !G.ended) sendFinal(true);
 /* v2.3 (Gabrielius 2026-12-10): open nuo+12 (deck ĮEINAM 12:45), Klaidas + the 2-min clock nuo+37, soft end nuo+37:30 (the first answer
    ends the run), everyone to the end page nuo+38, goodbye + lock nuo+39. ?okno=A-B moves the window (soft end = B − 1:30, end page = B − 1). */
 const OKNO = (Q.get('okno') || '').match(/^(\d+)-(\d+)$/);
-const OPEN_MIN = OKNO ? +OKNO[1] : 12, LOCK_MIN = OKNO ? +OKNO[2] : 40,   /* 12-10 Gabrielius: back to class exactly 15:10 (Kt 14:30 group) = nuo+40: Klaidas +38, soft end +38:30, end page +39, lock +40 */  KNOCK_MIN = LOCK_MIN - 2;
+const OPEN_MIN = OKNO ? +OKNO[1] : 12, LOCK_MIN = OKNO ? +OKNO[2] : 35,   /* 12-10 Gabrielius (later): back to class at 15:05 after the medal (Kt 14:30 group) = nuo+35: Klaidas +33, soft end +33:30, end page +34, lock +35 */  KNOCK_MIN = LOCK_MIN - 2;
 const SOFT_S = LOCK_MIN * 60 - 90, OVER_S = LOCK_MIN * 60 - 60;   /* seconds after nuo: 37:30 and 38:00 */
 const T = { rows: null, off: 0, simDow: 0, row: null, openAt: null, softAt: null, overAt: null, lockAt: null, src: 'nėra' };
 const hms = s => { const a = String(s).split(':'); return (+a[0]) * 3600 + (+a[1]) * 60 + (+(a[2] || 0)); };
