@@ -441,7 +441,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const VERSION="v2.0.1";
 const P12ON = new URLSearchParams(location.search).get('p12') === '1';
 const P12B = !P12ON ? null : (() => { let b = null; try { b = (window.frameElement && parent.P12For && parent.P12For(window.frameElement.dataset.key)) || (parent !== window ? parent.P12 : null) || null; } catch (e) { b = null; } return b || p12Stub(); })();
-const P12CAM = { up: 10.6, back: 8.6, ly: 0, lz: -.6 }, P12G = { PW: 22.6, PD: 5.2, RD: 5.6, BW: 6.7, SP: 7.6, GAP: 1.7 };
+/* 2026-12-11 (Kris: „you can barely see the character … we can't see where the character is running until she's on the edge"): the answer-row camera follows HER (up 13 over her, 4 behind, looking 4.5 ahead; Mistė and Baitas drawn 1.05 instead of 0.8) and the flag block is shallow (3.2), so she stands in the lower third with margin and the words stay ≥ 40 px (solved in qa/obis/camfit.mjs) */
+const P12CAM = { up: 13, back: 4, ahead: 4.5, ly: 0 }, P12G = { PW: 26.4, PD: 3.2, EPD: 5.2, RD: 6.2, BW: 8.2, SP: 9.1, GAP: 1.5 };
 const P12S = { sleep: P12ON, items: [], cur: null, rows: [], pads: [], exits: [], frames: [], right: {}, goal: null, air: null, ended: false, readySent: false, drawn: false, slept: false };
 if (P12ON) { try { P12B.hello({ key: 'obis', version: '2.0.1-p12b', ownBanner: false, readOpts: true, askLate: true }); } catch (e) {} try { P12S.items = (P12B.items() || []).filter(x => x && x.id && Array.isArray(x.opts) && x.opts.length); } catch (e) { P12S.items = []; } }
 const NET_AUTO=/*NETAUTO*/false;
@@ -4606,7 +4607,7 @@ function p12Lay() {
   B.last.p12obs = true;      // the start block: the stretch begins here
   for (let k = 0; k < it.length; k++) {
     const o0 = PL.length; p12Obs(k); for (let i = o0; i < PL.length; i++) PL[i].p12obs = true;
-    const L = B.last, pad = mk(L.x, B.y, L.z - L.d / 2 - 1.5 - G.PD / 2, G.PW, G.PD); pad.save = true; pad.p12pad = k; P12S.pads[k] = pad;      // the flag block in front of the answers: one more small jump
+    const L = B.last, pad = mk(L.x, B.y, L.z - L.d / 2 - 1.5 - G.PD / 2, G.PW, G.PD); pad.save = true; pad.p12pad = k; pad.sp = [0, G.PD / 2 - 1]; P12S.pads[k] = pad;      // the flag block in front of the answers: one more small jump
     const y = pad.y, zc = pad.z - G.PD / 2 - G.GAP - G.RD / 2, F = { x: pad.x, y, z: zc, k }, cam = { mode: 'p12', f: F };
     pad.cam = cam; P12S.frames.push(F);
     const n = it[k].opts.length, row = [];
@@ -4615,16 +4616,18 @@ function p12Lay() {
       b.p12 = { k, j, i: it[k].opts[j].i, text: String(it[k].opts[j].show || ''), ic: String(it[k].opts[j].ic || ''), st: 0, t: 0, pop: -1 }; row.push(b);
     }
     P12S.rows.push(row);
-    const ex = mk(pad.x, y, zc - G.RD / 2 - G.GAP - G.PD / 2, G.PW, G.PD); ex.save = true; ex.p12exit = k + 1; ex.p12obs = true;      // behind the gate: the next stretch starts here
-    ex.gate = { open: false, k: 0, x: ex.x, y: y + 3.2, z: ex.z + G.PD / 2 - .3, w: G.PW, d: .5, h: 3.2, solid: true };
+    const ex = mk(pad.x, y, zc - G.RD / 2 - G.GAP - G.EPD / 2, G.PW, G.EPD); ex.save = true; ex.p12exit = k + 1; ex.p12obs = true;      // behind the gate: the next stretch starts here
+    ex.gate = { open: false, k: 0, x: ex.x, y: y + 3.2, z: ex.z + G.EPD / 2 - .3, w: G.PW, d: .5, h: 3.2, solid: true };
     P12S.exits[k + 1] = ex;
   }
 }
 
-/* the P12 camera: a high three-quarter view that frames the flag block she stands on, the row of answers and the gate behind it */
+/* the P12 camera at the answer rows: high over HER and a little behind, looking ahead at the row, so she is always in the lower third (2026-12-11);
+   x stays near the row's middle so all three answers stay on screen */
 function p12Cam(P, C) {
   const F = C.f, dx = clamp(P.x - F.x, -9, 9);
-  _cp.set(F.x + dx * .1, F.y + P12CAM.up, F.z + P12CAM.back); _cl.set(F.x + dx * .07, F.y + P12CAM.ly, F.z + P12CAM.lz);
+  const gy = Math.min(P.gy, F.y), z = Math.max(P.z, F.z - 1);
+  _cp.set(F.x + dx * .15, gy + P12CAM.up, z + P12CAM.back); _cl.set(F.x + dx * .1, gy + P12CAM.ly, z - P12CAM.ahead);
 }
 
 /* ---------- pictures: the words on the answer floors, the gates, the pop-up for an item with a picture hint ---------- */
@@ -4804,6 +4807,7 @@ function p12Click(e) {
 /* ---------- start ---------- */
 function p12Init() {
   SW.finMin = 0; SW.push = false; CFG.musicVol *= .4;
+  CFG.charScale = 1.05; BAITAS.scale.setScalar(CFG.charScale * .92);      /* 2026-12-11 (Kris: „you can barely see the character"): drawn a little bigger in P12; her collision size is the game's own */
   document.head.appendChild(el('style', null, '#hud,#start,#cap,#toast,#jcoach,#mentor,#pause,#brk,#brkskip,#cbar,#meet,#skip,#end,#lang,#oskip,#oq,#modal,#roomBig{display:none!important}'));
   for (const id of ['sTitle', 'sSub']) { const e = $(id); if (e) { e.removeAttribute('data-l'); e.textContent = ''; } }      // no game name anywhere, not even in the hidden start card
   try { setMute(!!(P12B.muted && P12B.muted())); } catch (e) {}
