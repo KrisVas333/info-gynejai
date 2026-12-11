@@ -667,7 +667,7 @@ h2{font-size:clamp(1rem,2.2vw,2.6rem)}                                   /* 42 p
   background:#0b0f24d9;padding:.25em .8em;border-radius:999px;white-space:nowrap}
 .slide.vidfull.vidttl:has(.vwrap.pl) .kicker,.slide.vidfull.vidttl:has(.vwrap.end) .kicker{display:none}
 /* 🏃 Testo kortelės: judesio GIF 2× didesnis, be emoji (Kris 2026-10-14) */
-.slide[data-correct] .tile .t .mv{width:clamp(11rem,min(26vw,28vh),18rem);height:clamp(16rem,min(38vw,40vh),26rem)}
+.slide[data-correct]:not(.p12q) .tile .t .mv{width:clamp(11rem,min(26vw,28vh),18rem);height:clamp(16rem,min(38vw,40vh),26rem)}
 /* 🔑 slaptažodžio eilutė kortelėje */
 .tile .s.pw{color:var(--gold)}
 .slide.bleed>.stage>img{object-fit:cover}   /* P6 kadrų proporcijos gali skirtis nuo P5 — netempiam */
@@ -1367,8 +1367,8 @@ h2{font-size:clamp(1rem,2.2vw,2.6rem)}                                   /* 42 p
 </section>
 
 <!-- ══════════ 3:00–7:00 · 🏃 JUDESIŲ ŽAIDIMAS · 5 linksmi klausimai, teisingo atsakymo nėra ══════════ -->
-<section class="slide qc p12q" data-type="veiksmas" data-blk="3:00–3:48 · 🏃 JUDESIŲ ŽAIDIMAS 1/5 · KAIP SEKASI?" data-emo="😄"
- data-lt-note="⏱ 3:00–3:48 · Judesiai kaip P11: A keliai aukštai · B sukam pečius · C šuoliukai. Perskaityk klausimą ir tris variantus, „trys, du, vienas!“ — kiekvienas daro savo judesį. Teisingo atsakymo nėra, tik juokiamės."
+<section class="slide qc p12q" data-type="veiksmas" data-correct="B" data-blk="3:00–3:48 · 🏃 JUDESIŲ ŽAIDIMAS 1/5 · KAIP SEKASI?" data-emo="😄"
+ data-lt-note="⏱ 3:00–3:48 · Judesiai kaip P11: A keliai aukštai · B sukam pečius · C šuoliukai. Perskaityk klausimą ir tris variantus, „trys, du, vienas!“ — kiekvienas daro savo judesį. ➡️ nuspalvina teisingą žaliai: Puikiai."
 >
   <h1><span data-lt="Kaip tau šiandien sekasi?">Kaip tau šiandien sekasi?</span></h1>
   <div class="row">
@@ -1378,8 +1378,8 @@ h2{font-size:clamp(1rem,2.2vw,2.6rem)}                                   /* 42 p
   </div>
 </section>
 
-<section class="slide qc p12q p12g" data-type="veiksmas" data-blk="3:48–4:36 · 🏃 JUDESIŲ ŽAIDIMAS 2/5 · MĖGSTAMIAUSIAS ŽAIDIMAS" data-emo="🎮"
- data-lt-note="⏱ 3:48–4:36 · Tas pats: perskaityk, „trys, du, vienas!“. Teisingo atsakymo nėra."
+<section class="slide qc p12q p12g" data-type="veiksmas" data-correct="A" data-blk="3:48–4:36 · 🏃 JUDESIŲ ŽAIDIMAS 2/5 · MĖGSTAMIAUSIAS ŽAIDIMAS" data-emo="🎮"
+ data-lt-note="⏱ 3:48–4:36 · Tas pats: perskaityk, „trys, du, vienas!“. ➡️ nuspalvina teisingą žaliai: Mistė Runner."
 >
   <h1><span data-lt="Koks tavo mėgstamiausias žaidimas?">Koks tavo mėgstamiausias žaidimas?</span></h1>
   <div class="row">
@@ -1389,8 +1389,8 @@ h2{font-size:clamp(1rem,2.2vw,2.6rem)}                                   /* 42 p
   </div>
 </section>
 
-<section class="slide qc p12q" data-type="veiksmas" data-blk="4:36–5:24 · 🏃 JUDESIŲ ŽAIDIMAS 3/5 · KAS GERIAUSIAS?" data-emo="🎤🎹"
- data-lt-note="⏱ 4:36–5:24 · Teisingo atsakymo nėra. Nuotraukų nėra (tikri žmonės) — tik vardai ir ženkliukai."
+<section class="slide qc p12q" data-type="veiksmas" data-correct="A" data-blk="4:36–5:24 · 🏃 JUDESIŲ ŽAIDIMAS 3/5 · KAS GERIAUSIAS?" data-emo="🎤🎹"
+ data-lt-note="⏱ 4:36–5:24 · ➡️ nuspalvina teisingą žaliai: Michael Jackson. Nuotraukų nėra (tikri žmonės) — tik vardai ir ženkliukai."
 >
   <h1><span data-lt="Kas geriausias?">Kas geriausias?</span></h1>
   <div class="row">
@@ -1400,8 +1400,8 @@ h2{font-size:clamp(1rem,2.2vw,2.6rem)}                                   /* 42 p
   </div>
 </section>
 
-<section class="slide qc p12q" data-type="veiksmas" data-blk="5:24–6:12 · 🏃 JUDESIŲ ŽAIDIMAS 4/5 · MĖGSTAMIAUSIAS GYVŪNAS" data-emo="🐶🐱🦖"
- data-lt-note="⏱ 5:24–6:12 · Tas pats: perskaityk klausimą ir tris variantus, „trys, du, vienas!“. Teisingo atsakymo nėra."
+<section class="slide qc p12q" data-type="veiksmas" data-correct="C" data-blk="5:24–6:12 · 🏃 JUDESIŲ ŽAIDIMAS 4/5 · MĖGSTAMIAUSIAS GYVŪNAS" data-emo="🐶🐱🦖"
+ data-lt-note="⏱ 5:24–6:12 · Tas pats: perskaityk klausimą ir tris variantus, „trys, du, vienas!“. ➡️ nuspalvina teisingą žaliai: Dinozauras."
 >
   <h1><span data-lt="Koks tavo mėgstamiausias gyvūnas?">Koks tavo mėgstamiausias gyvūnas?</span></h1>
   <div class="row">
@@ -1411,8 +1411,8 @@ h2{font-size:clamp(1rem,2.2vw,2.6rem)}                                   /* 42 p
   </div>
 </section>
 
-<section class="slide qc p12q p12l" data-type="veiksmas" data-blk="6:12–7:00 · 🏃 JUDESIŲ ŽAIDIMAS 5/5 · KAS ČIA?" data-emo="🤔"
- data-lt-note="⏱ 6:12–7:00 · Vaikai jos dar nepažįsta — vardo nesakyk. „Trys, du, vienas!“, tada ➡️ parodo: „Greitai susipažinsim!“"
+<section class="slide qc p12q p12l" data-type="veiksmas" data-correct="B" data-blk="6:12–7:00 · 🏃 JUDESIŲ ŽAIDIMAS 5/5 · KAS ČIA?" data-emo="🤔"
+ data-lt-note="⏱ 6:12–7:00 · Vaikai jos dar nepažįsta — vardo nesakyk. „Trys, du, vienas!“, tada ➡️ parodo: „Greitai susipažinsim!“, dar ➡️ nuspalvina teisingą žaliai: ???"
 >
   <h1><span data-lt="Kas čia?">Kas čia?</span></h1>
   <div class="lrow">
