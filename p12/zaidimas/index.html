@@ -1126,13 +1126,16 @@ async function opening() {
 
 /* ---------- one run per tab: a reload goes on where the child was (sessionStorage = this tab only, gone when the tab closes) ---------- */
 const RKEY = 'bcjr_p12_run';
+/* 12-11 Gabrielius: the Sveikinam page belongs to ONE lesson. lessonKey = weekday@start of the lesson running now ('free' outside lessons). */
+function lessonKey() { try { const v = vil(srvNow()); const r = findRow(); return v.dow + '@' + (r ? String(r.nuo).slice(0, 5) : 'free'); } catch (e) { return ''; } }
 function saveRun(next) {
   if ((SIM || GO) && Q.get('qa') !== 'resume') return;   /* ?qa=resume: the QA bot may save too */
-  try { sessionStorage.setItem(RKEY, JSON.stringify({ v: VERSION, z: R.zaidimas, eile: R.eile, log: R.log, order: ORDER, done: G.done, tried: G.tried, re: G.re, reFrom: G.reFrom, reOrd: G.reOrd, segs: [...G.doneSegs], next, ended: G.ended, sent: R.sent, sec: Math.round((performance.now() - R.t0) / 1000) })); } catch (e) {}
+  try { sessionStorage.setItem(RKEY, JSON.stringify({ v: VERSION, z: R.zaidimas, eile: R.eile, log: R.log, order: ORDER, done: G.done, tried: G.tried, re: G.re, reFrom: G.reFrom, reOrd: G.reOrd, segs: [...G.doneSegs], next, ended: G.ended, les: lessonKey(), at: Date.now(), sent: R.sent, sec: Math.round((performance.now() - R.t0) / 1000) })); } catch (e) {}
 }
 function loadRun() {
   if ((SIM || GO) && Q.get('qa') !== 'resume') return null; let x = null; try { x = JSON.parse(sessionStorage.getItem(RKEY) || 'null'); } catch (e) {}
   if (!x || x.v !== VERSION || !x.z) return null;
+  if (x.ended && (!x.les || x.les !== lessonKey() || !x.at || Date.now() - x.at > 60 * 60 * 1000)) { try { sessionStorage.removeItem(RKEY); sessionStorage.removeItem(RKEY + '_who'); } catch (e) {} return null; }
   R.zaidimas = x.z; R.eile = x.eile; R.log = x.log || []; Object.assign(ORDER, x.order || {}); G.done = x.done || {}; G.tried = x.tried || {}; G.re = x.re || []; G.reFrom = x.reFrom || {}; G.reOrd = x.reOrd || {}; G.doneSegs = new Set(x.segs || []);
   R.sent = !!x.sent; R.t0 = performance.now() - (x.sec || 0) * 1000; R.resumed = true;
   if (x.ended) G.wasEnded = true;
@@ -1351,9 +1354,15 @@ $('tcast').innerHTML = castHtml(); $('wcast').innerHTML = imgTag('klaidas') + im
 function measureFps() {
   return new Promise(res => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 900) requestAnimationFrame(f); else res(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); });
 }
+/* 12-11 Gabrielius: after each class ends the Sveikinam page resets by itself (never mid-run: only a finished run is cleared). */
+function autoReset() {
+  if (SIM || GO) return; let k0 = null;
+  setInterval(() => { if (!ttReady) return; const k = lessonKey(); if (k0 === null) { k0 = k; return; }
+    if (k !== k0) { k0 = k; if (G.ended || !G.started) { try { sessionStorage.removeItem(RKEY); sessionStorage.removeItem(RKEY + '_who'); } catch (e) {} location.reload(); } } }, 10000);
+}
 async function boot() {
   const fps = await measureFps(); if (fps < 40 || (navigator.hardwareConcurrency || 4) <= 2) LOW = LOW || fps < 40;
-  await loadTimetable(); ttReady = true;
+  await loadTimetable(); ttReady = true; autoReset();
   if (loadRun() && G.wasEnded) { G.started = G.ended = true; showMedal(); celebrate(true); let w = null; try { w = sessionStorage.getItem(RKEY + '_who'); } catch (e) {}
     if (w) { const b = $('endWho').querySelector(`button[data-g="${w}"]`); if (b) { pickWho(b); stopVoice(); } } return setInterval(mentorLine, 1000); }
   for (const k of Object.keys(G.done)) delete G.done[k];   /* loadRun was only a peek; run() loads it again */
