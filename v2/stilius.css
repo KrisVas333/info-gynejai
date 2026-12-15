@@ -56,12 +56,12 @@ a{color:inherit}
 .pradzia-vaizdas{position:absolute;inset:0 0 0 auto;width:66%;z-index:-1}
 .pradzia-vaizdas img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 .pradzia-vaizdas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--giria) 0,rgba(11,58,44,.72) 15%,rgba(11,58,44,0) 40%),linear-gradient(0deg,var(--giria) 0,rgba(11,58,44,0) 30%)}
-.pradzia .vidus{padding-block:clamp(40px,6vw,76px) 190px}
-.pradzia-tekstas{max-width:500px}
-.pradzia h1{font-size:clamp(54px,8vw,98px);line-height:.92}
-.pradzia .kas{margin-top:20px;font-size:clamp(21px,2vw,25px);line-height:1.4;font-weight:700}
+.pradzia .vidus{padding-block:clamp(32px,3.6vw,64px) 180px}
+.pradzia-tekstas{max-width:min(540px,45vw)}
+.pradzia h1{font-size:clamp(52px,6.4vw,92px);line-height:1;white-space:nowrap}
+.pradzia .kas{text-wrap:balance;margin-top:14px;font-size:clamp(21px,1.75vw,25px);line-height:1.4;font-weight:700}
 .sukis{margin-top:16px;font:700 clamp(20px,1.9vw,24px)/1.25 var(--antraste);color:var(--ziburys)}
-.mygtukai{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mygtukai{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .mygtukas{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border-radius:16px;font:800 22px/1.1 var(--antraste);text-decoration:none;border:0;cursor:pointer;transition:transform .16s ease,background-color .16s ease}
 .mygtukas svg{width:20px;height:20px;flex:none}
 .mygtukas:hover{transform:translateY(-2px)}
