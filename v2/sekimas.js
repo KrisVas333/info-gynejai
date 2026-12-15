@@ -4,6 +4,11 @@
       Projektas tas pats kaip infogynejai.lt ir žaidimų: yi612dyhxe. Filtras: irankis = v2-pradzia arba v2-mentorius.
    Jokių vardų, jokio clarity("identify"). Pakeisti pasirinkimą: mygtukas poraštėje. */
 (function () {
+  /* Kai lankytojo apsauga (pvz., „NordVPN“) skaitiklį užblokuoja tuščiu failu, track.js mestų klaidą. */
+  document.addEventListener('load', function (e) {
+    if (/umami/.test(e.target.src || '') && !window.umami) window.umami = { track: function () {} };
+  }, true);
+
   var PROJEKTAS = 'yi612dyhxe', RAKTAS = 'ig-sutikimas', juosta = null, veikia = false;
   var q = new URLSearchParams(location.search);
   function skaityk() { try { return localStorage.getItem(RAKTAS); } catch (e) { return null; } }
