@@ -15,3 +15,53 @@ window.igZvaigzdes = function (id, vidurkis, kiek) {
   vieta.lastChild.textContent = balas + ' iš 5 · įvertino: ' + kiek;
   return true;
 };
+
+/* Žaidimo peržiūra, kaip „YouTube“: užvedus pelę kortelėje pasileidžia trumpas tikro žaidimo įrašas be garso.
+   Telefone pelės nėra, todėl leidžiam tą kortelę, kuri yra ekrano viduryje.
+   Įrašo adresas: <div class="kadras" data-perziura="img/perziuros/<id>.mp4">. Testai (1, 8, 12) įrašo neturi. */
+(function () {
+  var kadrai = document.querySelectorAll('.kadras[data-perziura]'), dabar = null, laikmatis = 0;
+  function stok() {
+    clearTimeout(laikmatis);
+    if (!dabar) return;
+    var v = dabar.querySelector('video');
+    dabar.classList.remove('groja');
+    dabar = null;
+    if (v) v.pause();
+  }
+  function leisk(k) {
+    if (dabar === k) return;
+    stok();
+    dabar = k;
+    var v = k.querySelector('video');
+    if (!v) {
+      v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true;
+      v.setAttribute('aria-hidden', 'true');
+      v.src = k.dataset.perziura;
+      k.appendChild(v);
+    }
+    v.currentTime = 0;
+    var p = v.play();
+    if (p) p.then(function () { if (dabar === k) k.classList.add('groja'); else v.pause(); }, function () {});
+  }
+  kadrai.forEach(function (k) {
+    var kortele = k.closest('.zaidimas');
+    kortele.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(laikmatis);
+      laikmatis = setTimeout(leisk, 180, k);
+    });
+    kortele.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') stok(); });
+    kortele.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) leisk(k); });
+    kortele.addEventListener('focusout', stok);
+  });
+  window.addEventListener('pagehide', stok);
+  var taupo = navigator.connection && navigator.connection.saveData;
+  if (matchMedia('(hover:none)').matches && !taupo && !matchMedia('(prefers-reduced-motion:reduce)').matches && window.IntersectionObserver) {
+    var stebi = new IntersectionObserver(function (irasai) {
+      irasai.forEach(function (i) { if (i.isIntersecting) leisk(i.target); else if (dabar === i.target) stok(); });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    kadrai.forEach(function (k) { stebi.observe(k); });
+  }
+})();
