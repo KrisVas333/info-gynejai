@@ -2482,7 +2482,7 @@ applyLang(); paint(); tick();
    Mygtukai 1–5 (sessionStorage bcjr_ratas_grupe). ?laikas=4@14:19 — laiko simuliacija (kaip antras taimeris).
    Pele/pirštu tempiamas ratas seka rodyklę; paleidus sukasi paleidimo greičiu ir lėtėja (trintis).
    Velkant — jokios navigacijos (DND.dragging). Sustojus — prisišliejama į segmento vidurį. */
-var RATAS_DATA=null;RATAS_DATA={"3":{"laikas":"Pn 12:55","v":["Aleksas","Aras","Olivia","Dominykas","Monika","Nikolė","Julius","Marija","Deividas","Magnus","Ana","Joelė","Meda","Leonas","Kipras","Simas","Oskaras"]},"4":{"laikas":"Pn 13:50","v":["Patricija","Elzė","Jorė","Aleksander","Meda","Kipras","Benas","Uma","Pranas","Jonas","Jasmin","Olivija","Sofija","Nikolė","Eleonora","Adelė"]},"5":{"laikas":"Pn 14:45","v":["Einius","Chloja","Robertas","Eleonora","Kirill","Patrik","Ena","Emilė","Austė","Vilnė","Maksim","Herkus","Eiva","Patricija","Teodoras","Ema","Tomas"]}};
+var RATAS_DATA=null;RATAS_DATA={"3":{"laikas":"Pn 12:55","n":17},"4":{"laikas":"Pn 13:50","n":16},"5":{"laikas":"Pn 14:45","n":17}};
 (function(){
   var sec=document.querySelector(".slide.ratas"); if(!sec) return;
   var cv=sec.querySelector(".rcv"), cx2=cv.getContext("2d"), menu=sec.querySelector(".rmenu"),
@@ -2503,7 +2503,7 @@ var RATAS_DATA=null;RATAS_DATA={"3":{"laikas":"Pn 12:55","v":["Aleksas","Aras","
     R.g=group(); var ls=lsGet()[R.g], inj=RATAS_DATA&&RATAS_DATA[R.g];
     if(ls&&ls.length>1){ R.names=ls.slice(); R.src="ls"; }
     else if(inj&&inj.v&&inj.v.length>1){ R.names=inj.v.slice(); R.src="inj"; }
-    else { R.names=[]; for(var i=1;i<=16;i++) R.names.push(String(i)); R.src="ph"; }
+    else { R.names=[]; for(var i=1,k=(inj&&inj.n)||16;i<=k;i++) R.names.push(String(i)); R.src="ph"; }
     [].slice.call(sec.querySelectorAll(".rgr button")).forEach(function(b){ b.classList.toggle("on", +b.getAttribute("data-g")===R.g); });
     var lab=(inj&&inj.laikas)?" · "+inj.laikas:"";
     mh.textContent = R.src==="ph" ? "grupė "+R.g+lab+" · vardų nėra: paspausk V ir įklijuok vardus" :
