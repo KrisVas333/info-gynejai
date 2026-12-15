@@ -175,6 +175,14 @@ a{color:inherit}
 .apacia-puslapio{background:var(--giria);color:#E3F1E4;padding-block:34px;font-size:17px;line-height:1.55}
 .apacia-puslapio p{max-width:86ch}
 .apacia-puslapio p+p{margin-top:8px}
+.apacia-puslapio button{font:inherit;font-weight:800;color:var(--ziburys);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* Sutikimo juosta: abu mygtukai vienodi, kad „Ne“ būtų taip pat lengva. */
+.sutikimas{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;max-width:860px;margin-inline:auto;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;background:#fff;color:var(--rasalas);border-radius:20px;padding:16px 20px;box-shadow:0 0 0 4px var(--lapas),0 14px 40px rgba(0,0,0,.35);font-size:17px;line-height:1.4}
+.sutikimas p{flex:1 1 320px}
+.sutikimas div{display:flex;gap:10px}
+.sutikimas .mygtukas{min-height:48px;min-width:104px;padding:10px 20px;font-size:19px;background:var(--lapas);color:#fff}
+.sutikimas .mygtukas:hover{background:var(--giria)}
+.sutikimas :focus-visible{outline-color:var(--miste)}
 .apacia-puslapio a{color:var(--ziburys);font-weight:800;text-underline-offset:4px}
 
 /* ── Mentoriaus puslapis ──────────────────────────── */

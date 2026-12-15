@@ -1,4 +1,4 @@
-/* Info Gynėjai v2 · jokio sekimo, jokių slapukų.
+/* Info Gynėjai v2 · žaidimų kortelės (sekimas atskirai: sekimas.js).
    Vaikų įvertinimai: kai turėsim tikrus duomenis, kviesk
      igZvaigzdes("klaido-misija", 4.6, 23)
    (žaidimo id, vidurkis iš 5, kiek vaikų įvertino). Be duomenų kortelėje lieka „Įvertinimų dar nėra“. */
