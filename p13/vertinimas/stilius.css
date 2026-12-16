@@ -182,3 +182,54 @@ main:has(.klaida.ilga){gap:1.8rem}
 .lang .plat h2{margin:0 0 .6rem;font-size:4rem}.lang .plat th,.lang .plat td{padding:.35rem .8rem}
 .lang .plat td:last-child,.lang .plat tr>th:first-child{white-space:nowrap}
 .lang .plat .past{margin:.8rem 0}
+
+/* ═══ greitesnė eiga: vienas prisiminimo ekranas, vienas vertinimo ekranas ═══ */
+.trys{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:2rem 2.6rem}
+.trys .dalis{display:contents}
+.trys .po{display:none}
+.trys .on .po{display:block;grid-column:1/-1;grid-row:3;max-width:180rem}
+.trys .kadras{zoom:.485;grid-column:1;cursor:pointer}
+.trys .on .kadras{zoom:1;grid-column:2;grid-row:1/span 2;cursor:default;animation:uz .5s ease-out both}
+.trys .dalis:only-child .kadras{grid-column:1/-1}
+.trys .eil>:first-child{text-wrap:balance}
+.trys.visi{display:flex}
+.trys.visi .dalis .kadras{zoom:.45;animation:none;cursor:default}
+.trys.visi .dalis:nth-child(2) .kadras{zoom:.72}
+.vert{display:flex;flex-direction:column;gap:2rem;width:176rem}
+.ve{display:flex;align-items:center;gap:2.6rem;border-radius:3rem;padding:1.4rem 2.2rem;background:#0c103040;outline:.7rem solid transparent}
+.ve .pv{height:27rem;width:44rem;object-fit:cover;border-radius:2rem;border:.5rem solid #fff;flex:none}
+.ve .vv{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.6rem;align-items:center}
+.ve .kl{font-size:5rem;font-weight:900;white-space:nowrap;gap:1.4rem}
+.ve .zv{gap:1.8rem}
+.ve .zv button{width:15.6rem;height:15.6rem;border-radius:3rem}
+.ve .zv svg{width:13rem;height:13rem}
+.ve .ne{flex:none;width:31rem;justify-content:center;font-size:4.2rem;padding:2rem 1rem;white-space:normal;line-height:1.05;text-align:center}
+.ve .ne[aria-pressed=true]{background:#fff;color:#1b1440;box-shadow:0 0 0 .7rem var(--green)}
+.vert.su .ve{padding:.9rem 2.2rem}
+.vert.su .ve .pv{height:16.6rem;width:28rem}
+.vert.su .ve .zv button{width:12rem;height:11.6rem}
+.vert.su .ve .zv svg{width:10rem;height:10rem}
+.vert.su .ve .vv{gap:.6rem}
+.vert.su .ve .kl{font-size:4.4rem}
+.vert.su .spk{width:5.4rem;height:5.4rem;font-size:3rem}
+.vert.su.viena .ve .pv{height:24rem;width:40rem}
+.vert.su.viena .ve .zv button{width:15rem;height:15rem}
+.vert.su.viena .ve .zv svg{width:12.6rem;height:12.6rem}
+.vz{border-radius:3rem;padding:1.2rem 2rem 1.6rem;background:#0c103040;outline:.7rem solid transparent}
+.vz .zod{margin:1.2rem 0 0;gap:2.2rem}
+.vz .kort .pick{width:31rem;height:24.6rem;gap:.4rem;font-size:4.1rem;border-width:.9rem;border-radius:2.8rem}
+.vz .kort .pick .e{height:12.4rem;font-size:10rem;line-height:12.4rem}
+.vz .kort .pick .e img{height:12.4rem}
+.vz .kort .pick .z{min-height:8.6rem}
+.vz .kort .pick[aria-pressed=true]::after{width:5.6rem;height:5.6rem;font-size:3.6rem}
+.ve.dabar,.vz.dabar{outline-color:#fff;background:#0c103066}
+main:has(.vert.su){gap:1.6rem}
+main:has(.vert.su) .btn{padding-top:1.7rem;padding-bottom:1.7rem}
+.vert.su .ve .btn{padding:1.4rem 1rem}
+.lang .nst input{width:15rem;height:6rem;font-size:3.2rem;border:.3rem solid #1b1440;border-radius:1.2rem;padding:0 1.4rem}
+.trys .dalis:only-child .kadras{justify-self:center}
+main>.apacia#vg{min-height:11rem}
+.lang .d:has(.mn){width:176rem;padding:2rem 4rem;font-size:2.8rem;line-height:1.2}
+.lang .d:has(.mn) h2{font-size:4.2rem;margin:0 0 .8rem}.lang .d:has(.mn) h3{font-size:2.9rem;margin:1.2rem 0 .7rem}
+.lang .d:has(.mn) .past{margin:.8rem 0}.lang .d:has(.mn) .nst{gap:.8rem;margin-bottom:.6rem}.lang .d:has(.mn) .nst button{padding:.8rem 1.7rem}
+.lang .d:has(.mn) .mn{gap:.8rem;margin-bottom:1.2rem}.lang .d:has(.mn) .mn button{padding:.8rem 1.4rem;font-size:2.6rem}

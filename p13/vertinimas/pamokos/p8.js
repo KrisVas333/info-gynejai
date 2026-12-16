@@ -1,6 +1,6 @@
 PAMOKOS.p8 = {
   pavadinimas: 'Gynėjų patikrinimas',
-  pav: 'zem-pav.jpg',
+  pav: 'sakinys.jpg',
   zaidimas: null,
   zaidimoPastaba: 'Žaidimo nebuvo. Vertinama pamoka su istorijos žemėlapiu, ne testas.',
   T: {
