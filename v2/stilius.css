@@ -211,6 +211,14 @@ a{color:inherit}
 .statistika a{display:block;padding:18px 20px;border-radius:16px;background:var(--naktis-2);font:800 22px/1.15 var(--antraste);text-decoration:none}
 .statistika a:hover{background:#1D566B}
 .statistika small{display:block;margin-top:5px;font:600 16.5px/1.35 var(--tekstas);color:#CFE6EA}
+[hidden]{display:none!important}
+#uzraktas h1:focus,.mentorius h1:focus{outline:none}
+#rakinimas{margin-top:26px;max-width:560px}
+#rakinimas label{display:block;font:800 22px/1.2 var(--antraste);margin-bottom:8px}
+#rakinimas .eile{display:flex;flex-wrap:wrap;gap:12px}
+#rakinimas input{flex:1 1 220px;min-width:0;min-height:56px;padding:10px 18px;font:700 22px var(--tekstas);color:var(--rasalas);background:#fff;border:0;border-radius:16px}
+#rakinimas .mygtukas{background:var(--ziburys);color:var(--rasalas)}
+#klaida{min-height:1.5em;margin-top:12px;font-weight:700;color:var(--ziburys)}
 .perspejimas{margin-top:34px;max-width:80ch;font-size:17px;color:#CFE6EA}
 
 /* ── Mažesni ekranai ──────────────────────────────── */

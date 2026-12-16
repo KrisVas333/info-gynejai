@@ -16,10 +16,24 @@
 <header class="virsus">
   <div class="vidus">
     <a class="zenklas" href="index.html"><img src="img/veikejai/baitas.webp" alt="" width="31" height="36">Info Gynėjai</a>
-    <nav class="meniu" aria-label="Puslapio dalys"><a href="#statistika">Statistika</a></nav>
+    <nav class="meniu" id="meniu" aria-label="Puslapio dalys" hidden><a href="#statistika">Statistika</a></nav>
   </div>
 </header>
 <main class="mentorius" id="turinys">
+  <div class="vidus" id="uzraktas">
+    <h1>Mentoriaus puslapis</h1>
+    <form id="rakinimas">
+      <label for="slaptazodis">Slaptažodis</label>
+      <div class="eile">
+        <input id="slaptazodis" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="klaida">
+        <button class="mygtukas" type="submit">Atidaryti</button>
+      </div>
+      <p id="klaida" role="alert"></p>
+    </form>
+    <noscript><p>Kad atidarytumėte puslapį, įjunkite JavaScript.</p></noscript>
+  </div>
+  <!-- Viskas žemiau rodoma tik įvedus slaptažodį. Pamokas redaguokite čia, kaip ir anksčiau. -->
+  <template id="mentoriui">
   <div class="vidus">
     <h1>Kuri pamoka šiandien?</h1>
     <!-- Nuorodą galima atidaryti iškart ties pamoka: mentorius.html#p5 -->
@@ -144,8 +158,9 @@
       <a href="https://krisvas333.github.io/info-gynejai/zaidimai/klavisu-statistika.html">Klavišų Šokis<small>Kiek žaista ir kurie lygiai sekasi.</small></a>
       <a href="https://krisvas333.github.io/info-gynejai/p1/testas-vaizdinis.html">Testas neskaitantiems<small>Vaizdinė Klaido misijos versija.</small></a>
     </div>
-    <p class="perspejimas">Šis puslapis paslėptas, bet neužrakintas: jį atidarys kiekvienas, kas turi nuorodą. Nesidalykite ja su vaikais ir tėvais.</p>
+    <p class="perspejimas">Slaptažodžiu ir skaidrių nuorodomis nesidalykite su vaikais ir tėvais.</p>
   </div>
+  </template>
 </main>
 <footer class="apacia-puslapio">
   <div class="vidus">
@@ -154,8 +169,35 @@
   </div>
 </footer>
 <script>
-/* Rodom vieną pamoką vienu metu. Be JavaScript matosi visos 12. */
+/* Užraktas. Keisti slaptažodį: RAKTAS = naujo slaptažodžio (mažosiomis raidėmis) SHA-256.
+   Atrakinta, kol atidaryta ši naršyklės kortelė. Saugo nuo vaikų, ne nuo programuotojų: failas viešas. */
 (function () {
+  var RAKTAS = '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08', ATMINTIS = 'ig-mentorius';
+  var forma = document.getElementById('rakinimas'), laukas = document.getElementById('slaptazodis'), klaida = document.getElementById('klaida');
+  function atidaryk() {
+    document.getElementById('uzraktas').remove();
+    var t = document.getElementById('mentoriui');
+    t.parentNode.replaceChild(t.content, t);
+    document.getElementById('meniu').hidden = false;
+    pamokosPoViena();
+  }
+  async function maisa(s) {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  }
+  forma.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (await maisa(laukas.value.trim().toLowerCase()) === RAKTAS) {
+      try { sessionStorage.setItem(ATMINTIS, RAKTAS); } catch (x) {}
+      atidaryk();
+      var h = document.querySelector('.mentorius h1'); h.tabIndex = -1; h.focus();
+    } else { klaida.textContent = 'Slaptažodis netinka. Bandykite dar kartą.'; laukas.select(); }
+  });
+  var buvo = null; try { buvo = sessionStorage.getItem(ATMINTIS); } catch (x) {}
+  if (buvo === RAKTAS) atidaryk();
+})();
+/* Rodom vieną pamoką vienu metu. */
+function pamokosPoViena() {
   var pamokos = document.querySelectorAll('.pamoka'), numeriai = document.querySelectorAll('.numeriai a');
   function rodyti() {
     var id = /^#p\d+$/.test(location.hash) && document.querySelector(location.hash) ? location.hash.slice(1) : null;
@@ -167,7 +209,7 @@
   numeriai.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); rodyti(); }); });
   window.addEventListener('hashchange', rodyti);
   rodyti();
-})();
+}
 </script>
 <script src="sekimas.js"></script>
 </body>
