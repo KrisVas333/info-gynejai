@@ -10,12 +10,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible,input:focus-visible{outline:.6rem solid #fff;outline-offset:.5rem}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:2.4rem 4rem 3rem;background:radial-gradient(ellipse at 50% 38%,#33266f,var(--navy) 76%)}
 /* kieno eilė: persidažo visas ekranas */
-body.m #app{background:radial-gradient(ellipse at 50% 40%,#2F8BFF,#0B3FA8 78%);box-shadow:inset 0 0 0 1.6rem #8CC4FF}
-body.g #app{background:radial-gradient(ellipse at 50% 40%,#FFD769,#E39A00 82%);box-shadow:inset 0 0 0 1.6rem #FFF0B8;color:#1b1440}
 header{flex:none;height:9.6rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;padding:0 1rem}
 #kas{display:flex;align-items:center;gap:1.6rem;font-size:5rem;font-weight:900;white-space:nowrap}
-.tsk{display:inline-block;width:5.4rem;height:5.4rem;border-radius:50%;flex:none;border:.6rem solid #fff;box-shadow:0 .4rem 1rem #0006}
-.tsk.m{background:var(--m)}.tsk.g{background:var(--g)}
 #eiga{display:flex;gap:1.2rem;flex:none}
 #eiga i{font-style:normal;width:6rem;height:6rem;border-radius:50%;display:grid;place-items:center;font-size:3.4rem;background:#0000004d;opacity:.45}
 #eiga i.on{opacity:1;background:#fff;transform:scale(1.16)}
@@ -37,11 +33,6 @@ h1{margin:0;font-size:7rem;font-weight:900;line-height:1.08}
 .apacia{display:flex;align-items:center;justify-content:center;gap:4rem;width:100%}
 
 /* pradžia */
-.du{display:flex;gap:6rem;margin:3rem 0 2.4rem}
-.vaikas{width:60rem;height:42rem;border-radius:5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;font-size:8rem;font-weight:900;border:1.2rem solid #fff5;box-shadow:0 1.6rem 0 #0005}
-.vaikas.m{background:#1F74E0}.vaikas.g{background:var(--g);color:#1b1440}
-.vaikas .ik{font-size:15rem;line-height:1}
-.vaikas.yra{border-color:#fff;transform:translateY(.8rem)}
 .kort,.su{position:relative;display:inline-flex}
 .su>.spk{position:absolute;right:-2.6rem;top:-2.4rem;width:6rem;height:6rem;font-size:3.2rem;z-index:2}
 
@@ -70,9 +61,6 @@ h1{margin:0;font-size:7rem;font-weight:900;line-height:1.08}
 @keyframes ns{0%{opacity:0;transform:translateY(-4rem)}20%,45%{opacity:1;transform:none}100%{transform:translateX(34.4rem)}}
 
 /* eilės langas */
-.eile .tsk{width:24rem;height:24rem;border-width:1.6rem}
-.eile h1{font-size:15rem}
-.eile .eil div{font-size:6.4rem}
 
 /* vertinimas */
 .ka{display:flex;align-items:center;gap:3rem}
@@ -233,3 +221,24 @@ main>.apacia#vg{min-height:11rem}
 .lang .d:has(.mn) h2{font-size:4.2rem;margin:0 0 .8rem}.lang .d:has(.mn) h3{font-size:2.9rem;margin:1.2rem 0 .7rem}
 .lang .d:has(.mn) .past{margin:.8rem 0}.lang .d:has(.mn) .nst{gap:.8rem;margin-bottom:.6rem}.lang .d:has(.mn) .nst button{padding:.8rem 1.7rem}
 .lang .d:has(.mn) .mn{gap:.8rem;margin-bottom:1.2rem}.lang .d:has(.mn) .mn button{padding:.8rem 1.4rem;font-size:2.6rem}
+
+.pora{display:flex;gap:3rem;font-size:24rem;line-height:1.1;margin:3rem 0 2rem}
+/* prisiminimo užduotis: kadras, sakinys su tarpu, trys kortelės */
+.uzd{display:flex;flex-direction:column;align-items:center;gap:1.6rem;width:100%}
+.uzd>.kadras{zoom:.58}
+.uzd .ukl{font-size:6rem;font-weight:900;line-height:1.1}
+.uzd .klaida.ilga{max-width:150rem}
+.tarpas{display:inline-block;min-width:17rem;padding:0 1.6rem;border-radius:1.6rem;background:#fff;color:#B8332A;text-align:center;line-height:1.15}
+.tarpas.yra{background:#D9F7E8;color:#0B6B45}
+.tark{font-size:4.4rem;color:var(--g)}
+.tark .spk{display:none}
+.uzd .zod{margin:0;gap:3.4rem;transition:opacity .3s}
+.uzd .zod.laukia{opacity:.45}
+.uzd .kort .pick{width:48rem;height:25rem;gap:.2rem;font-size:4.6rem;border-width:.9rem;border-radius:2.8rem}
+.uzd .kort .pick .e{height:13.6rem;font-size:11rem;line-height:13.6rem}
+.uzd .kort .pick .e img{height:13.6rem;max-width:30rem;object-fit:contain}
+.uzd .kort .pick .z{min-height:6rem}
+.uzd .kort .pick[disabled]{opacity:.32;cursor:default}
+.uzd .kort .pick.ne{animation:dreba .4s}
+.uzd .kort .pick.mirksi{border-color:var(--green)}
+@keyframes dreba{25%{transform:translateX(-1.4rem)}75%{transform:translateX(1.4rem)}}
