@@ -92,7 +92,7 @@ try {
 let D, S, Z = [], nr = 0, karta = 0, valyk = null, kada = 0, apsauga = 0, LN = 0, baigta = false;
 function pradek() {
   D = { m: { p: {}, zinute: null } };                       // viena nuomonė kompiuteriui: pora tariasi ir spaudžia kartu
-  const L = N.pamokos, st = [0, 1, 2, 3].map(i => Math.floor(i * L.length / 4)), i = L.includes(N.nuo) ? L.indexOf(N.nuo) : st[Math.random() * 4 | 0];   // kompiuteriai pradeda iš skirtingų vietų
+  const L = N.pamokos, i = Math.max(0, L.indexOf(N.nuo));   // visi pradeda nuo 1 pamokos ir eina iš eilės (Gabrielius 2026-12-17)
   S = { sesija: DUOMENYS.id(), eil: [...L.slice(i), ...L.slice(0, i)], ver: {}, finL: {}, fin: 0, kur: '', faktas: 0, laukta: 0, pertrauka: false, sek: {}, siusta: {} }; baigta = false;
 }
 const saugok = () => { try { if (S.fin && !baigta) localStorage.setItem(RAKTAS, JSON.stringify({ D, S, nr, v: laik(), o: V0 - R0, N: N.pamokos })); else localStorage.removeItem(RAKTAS); } catch (e) {} };
@@ -457,7 +457,7 @@ function meniu() {
       <p class="past">${S.fin ? `Baigiam <b>${laikr(S.fin)}</b> (${S.kur}), liko ${Math.max(0, Math.round(liko() / 60))} min. Poros tempas ${tempas().toFixed(2).replace('.', ',')} (1 – įprastas, daugiau – lėčiau).` : 'Pora dar nepradėjo. Pabaigos laikas ateina iš tvarkaraščio.'}</p>
       <div class="nst"><b>Baigiam</b><input id="bgl" placeholder="14:14" maxlength="5" aria-label="Kada baigiam, valandos ir minutės" value="${esc(bg)}"><button class="pr" id="bgok">Nustatyti laiką</button><span></span><button id="ats">Šios poros atsakymai</button></div>
       <h3>Kurias pamokas vertina šis kompiuteris?</h3><div class="nst">${mg('data-v="v"', 'Visas', yra(A))}${mg('data-v="1"', '1–6', yra(b1))}${mg('data-v="2"', '7–11', yra(b2))}<span></span>${A.map(n => mg(`data-p="${n}"`, n, p.has(n))).join('')}</div>
-      <h3>Nuo kurios pamokos pradėti?</h3><div class="nst">${mg('data-u="0"', 'Atsitiktinai', !nuo)}${[...p].sort((a, b) => a - b).map(n => mg(`data-u="${n}"`, n, nuo === n)).join('')}<span></span><button class="pr" id="taik" ${p.size ? '' : 'disabled'}>Pradėti iš naujo</button></div>
+      <h3>Nuo kurios pamokos pradėti?</h3><div class="nst">${mg('data-u="0"', 'Nuo pirmos', !nuo)}${[...p].sort((a, b) => a - b).map(n => mg(`data-u="${n}"`, n, nuo === n)).join('')}<span></span><button class="pr" id="taik" ${p.size ? '' : 'disabled'}>Pradėti iš naujo</button></div>
       <h3>Eiti į žingsnį (atsakymai lieka)</h3><div class="nst">${mg('data-g="0"', 'Pradžia', gr === 0)}${S.eil.map(n => mg(`data-g="${n}"`, n, gr === n)).join('')}${mg('data-g="99"', 'Žinutė', gr === 99)}</div>
       <div class="mn">${Z.map((z, i) => z.n === gr ? `<button data-i="${i}">${z.vardas}</button>` : '').join('')}</div>`);
     const ant = (q, f) => $('#lang').querySelectorAll(q).forEach(b => b.onclick = () => f(b.dataset));
