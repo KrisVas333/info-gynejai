@@ -21,6 +21,8 @@ window.DUOMENYS = (() => {
     dirba = false;
   }
   function siusk(eilute) { const r = { id: id(), versija: K.versija, ...eilute }; (window.__eilutes = window.__eilutes || []).push(r); if (!siunciam()) return; rasyk([...skaityk(), r]); stumk(); }
+  // uždarant skirtuką: viskas, kas dar eilėje, išeina iškart (pakartota eilutė = 409, dvigubai neįsirašo)
+  addEventListener('pagehide', () => { if (siunciam()) skaityk().slice(0, 40).forEach(r => { try { fetch(K.adresas + K.lentele, { method: 'POST', keepalive: true, headers: { apikey: K.raktas, Authorization: 'Bearer ' + K.raktas, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(r) }).catch(() => {}); } catch (e) {} }); });
   setInterval(stumk, 20000); addEventListener('online', stumk); setTimeout(stumk, 1500);
   return { id, siusk, stumk, siunciam, laukia: () => skaityk().length };
 })();

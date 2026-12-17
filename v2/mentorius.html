@@ -180,6 +180,7 @@
     t.parentNode.replaceChild(t.content, t);
     document.getElementById('meniu').hidden = false;
     pamokosPoViena();
+    if (window.igIvertinimai) window.igIvertinimai();
   }
   async function maisa(s) {
     var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -211,6 +212,7 @@ function pamokosPoViena() {
   rodyti();
 }
 </script>
+<script src="ivertinimai.js"></script>
 <script src="sekimas.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* ═══ Vienintelė vieta, kurią reikia keisti ═══ */
 window.KONFIG = {
-  SIUSTI: false,                       // true — pradėti siųsti atsakymus (tik kai paleistas LENTELE.sql)
-  versija: 'vertinimas-2026-12-16',
+  SIUSTI: true,                        // lentelė bcjr_vertinimas sukurta 2026-12-17
+  versija: 'vertinimas-2026-12-17',
   adresas: 'https://iiekmeylpppczicrsxho.supabase.co/rest/v1/',
   raktas: 'sb_publishable_iJC59f30YJm7hU4OwZsLDQ_9FN-ygzF',      // viešas raktas, tas pats kaip žaidimuose: tik rašo
   lentele: 'bcjr_vertinimas',

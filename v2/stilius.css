@@ -291,3 +291,12 @@ a{color:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* ── Mentoriaus puslapis: vaikų įvertinimai (ivertinimai.js) ── */
+.ivert{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 32px;font-size:20px;font-weight:700}
+.ivert p{margin:0}
+.ivert p>span:first-child{color:#CFE6EA;margin-right:6px}
+.ivert small{font-size:17px;color:#CFE6EA}
+.iv-zv{color:var(--ziburys);letter-spacing:2px}
+.iv-zv i{font-style:normal;opacity:.28}
+.ivert .iv-zo{flex-basis:100%;font-size:18px;color:#CFE6EA}

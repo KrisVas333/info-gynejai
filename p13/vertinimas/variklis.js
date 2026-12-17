@@ -315,7 +315,7 @@ const vertink = (c, l) => () => {
     if (zo) M.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === x.zodis));
     const truksta = !(x.pz || x.neb) ? 'zvP' : z && !(x.zz || x.nez) ? 'zvZ' : zo && !x.zodis && !x.neb ? 'zoP' : '';   // ko dar nepadaryta — tą ir pasako, ir paryškina
     M.querySelectorAll('.ve,.vz').forEach(e => e.classList.toggle('dabar', !!truksta && !!e.querySelector(`[data-e="${truksta}"]`)));
-    $('#ok').disabled = !!truksta; if (truksta !== pask) truksta ? sakyk(truksta) : tylos(); pask = truksta; saugok();
+    $('#ok').disabled = !!truksta; if (truksta !== pask) truksta ? sakyk(truksta) : tylos(); pask = truksta; siuskPamoka(c, n, true); saugok();
   };
   for (const [r, , , , zv, ne] of E2) {
     $('#v' + r).querySelectorAll('.zv button').forEach(b => b.onclick = () => { x[zv] = +b.dataset.n; x[ne] = false; cakt(); pies(); });
@@ -328,9 +328,12 @@ const vertink = (c, l) => () => {
 
 /* ─── eilutės duomenų bazei (bcjr-duomenys): be vardų, sesija — atsitiktinis numeris ─── */
 function siuskPamoka(c, n, nebaigta = false) {
-  const x = D[c].p[n], r = c + n; if (!x || S.siusta[r] || !(x.pz || x.zz || x.neb || x.nez)) return; S.siusta[r] = 1;
+  const x = D[c].p[n], r = c + n, kas = x && [x.pz, x.zz, x.zodis, x.neb, x.nez].join();
+  if (!x || (!S.siusta[r] && !(x.pz || x.zz || x.neb || x.nez))) return;
+  if (S.siusta[r] === kas && (nebaigta || (S.baig = S.baig || {})[r] === kas)) return;             // po kiekvieno paspaudimo, bet tos pačios nuomonės nekartojam
+  S.siusta[r] = kas; if (!nebaigta) (S.baig = S.baig || {})[r] = kas; S.zn = (S.zn || 0) + 1;
   const dabar = Z[nr] && Z[nr].n === n ? (laik() - kada) / 1000 : 0;
-  DUOMENYS.siusk({ sesija: S.sesija, tipas: 'pamoka', pamoka: n, pamokos_zv: x.pz || null, zaidimo_zv: x.zz || null, zodis: x.zodis, nebuvo: x.neb, nezaide: x.nez, laida: S.ver[n] || 'pilna', sekundes: Math.max(0, Math.min(3600, Math.round((S.sek[n] || 0) + dabar))), nebaigta });
+  DUOMENYS.siusk({ sesija: S.sesija, tipas: 'pamoka', pamoka: n, pamokos_zv: x.pz || null, zaidimo_zv: x.zz || null, zodis: x.zodis, nebuvo: x.neb, nezaide: x.nez, laida: S.ver[n] || 'pilna', sekundes: Math.max(0, Math.min(3600, Math.round((S.sek[n] || 0) + dabar))), zingsnis: S.zn, nebaigta });
 }
 function siuskZinute(c, nebaigta = false) {
   const z = D[c].zinute; if (!z || S.siusta['z' + c]) return; S.siusta['z' + c] = 1;

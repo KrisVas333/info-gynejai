@@ -1,7 +1,7 @@
 /* Info Gynėjai v2 · žaidimų kortelės (sekimas atskirai: sekimas.js).
-   Vaikų įvertinimai: kai turėsim tikrus duomenis, kviesk
+   Vaikų įvertinimai: ateina gyvai iš ivertinimai.js, kuris kviečia
      igZvaigzdes("klaido-misija", 4.6, 23)
-   (žaidimo id, vidurkis iš 5, kiek vaikų įvertino). Be duomenų kortelėje lieka „Įvertinimų dar nėra“. */
+   (žaidimo id, vidurkis iš 5, kiek porų įvertino). Be duomenų kortelėje lieka „Įvertinimų dar nėra“. */
 window.igZvaigzdes = function (id, vidurkis, kiek) {
   var vieta = document.querySelector('.zvaigzdes[data-zaidimas="' + id + '"]');
   if (!vieta || !(kiek > 0) || !(vidurkis >= 0 && vidurkis <= 5)) return false;
@@ -12,7 +12,7 @@ window.igZvaigzdes = function (id, vidurkis, kiek) {
     z.setAttribute('stroke', pilna ? '#FFD84D' : 'currentColor');
     z.removeAttribute('stroke-dasharray');
   });
-  vieta.lastChild.textContent = balas + ' iš 5 · įvertino: ' + kiek;
+  vieta.lastChild.textContent = balas + ' iš 5 · balsų: ' + kiek;
   return true;
 };
 
