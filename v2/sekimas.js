@@ -60,6 +60,13 @@
     if (veikia) { window.clarity('set', 'zaidimas', k); window.clarity('event', 'zaisti'); }
   }, true);
 
+  /* Tėvų testo mygtukas viršuje: kiek kartų paspaustas. */
+  var testas = document.getElementById('tevu-testas');
+  if (testas) testas.addEventListener('click', function () {
+    if (window.bt) window.bt('value', { mygtukas: 'tevu-testas' });
+    if (veikia) window.clarity('event', 'tevu_testas_mygtukas');
+  });
+
   var keisti = document.getElementById('keisti-sutikima');
   if (keisti) keisti.addEventListener('click', klausk);
   var dabar = skaityk();

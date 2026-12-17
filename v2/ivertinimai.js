@@ -33,6 +33,24 @@
     Promise.all([imk('bcjr_vertinimas_pamokos?select=*'), mentorius ? imk('bcjr_vertinimas_pasirinkimai?rusis=eq.zodis&select=*') : []])
       .then(function (r) { duom = r[0]; zodz = r[1]; rodyk(); }).catch(function () {});     // be tinklo lieka paskutiniai skaičiai
   }
-  window.igIvertinimai = rodyk;
+  /* Tėvų testas (p13/tevams): kiek atlikta iš viso ir kuriomis dienomis. Tik mentoriaus puslapyje. */
+  var tevai = null;
+  function rodykTevus() {
+    var a = document.getElementById('tevu-skaicius'); if (!a || !tevai) return;
+    var s = tevai[0][0], h = 'Tėvų testas: atlikta ' + s.atlikta;
+    function d(x, o) { return new Intl.DateTimeFormat('lt-LT', Object.assign({ timeZone: 'Europe/Vilnius' }, o)).format(new Date(x)); }
+    if (s.atlikta) h += '<small>Šiandien: ' + s.siandien + '. Paskutinis: ' + d(s.paskutinis, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '.' + (s.is_ju_pakartota ? ' Pakartota iš naujo: ' + s.is_ju_pakartota + '.' : '') + '</small><small>' +
+      tevai[1].map(function (x) { return d(x.diena + 'T12:00:00Z', { month: 'numeric', day: 'numeric' }) + ': <b>' + x.atlikta + '</b>'; }).join(' · ') + '</small>';
+    else h += '<small>Kai tėvai baigs pirmą testą, čia matysite skaičių ir dieną.</small>';
+    if (a.dataset.h !== h) { a.innerHTML = h; a.dataset.h = h; }
+  }
+  function atnaujinkTevus() {
+    if (document.hidden || !mentorius) return;
+    Promise.all([imk('bcjr_tevu_testas_suvestine?select=*'), imk('bcjr_tevu_testas_dienos?select=*&order=diena.desc&limit=14')])
+      .then(function (r) { tevai = r; rodykTevus(); }).catch(function () {});
+  }
+  atnaujinkTevus(); setInterval(atnaujinkTevus, 20000); document.addEventListener('visibilitychange', atnaujinkTevus);
+
+  window.igIvertinimai = function () { rodyk(); rodykTevus(); };
   atnaujink(); setInterval(atnaujink, 20000); document.addEventListener('visibilitychange', atnaujink);
 })();

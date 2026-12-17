@@ -153,6 +153,11 @@ h1{font-size:clamp(44px,12vw,62px);line-height:1.02}
 .lekta img{height:190px;width:auto;flex:none}
 .lipdukas{background:var(--naktis-2);border:3px dashed var(--ziburys);border-radius:20px;padding:16px 18px;text-align:center;font-weight:700;line-height:1.4}
 .lipdukas b{display:block;margin-bottom:4px;font:800 25px/1.2 var(--antraste);color:var(--ziburys)}
+#sutikimas:empty{display:none}
+#sutikimas{padding:14px 16px;border-radius:18px;background:var(--naktis-2);font-size:16px;line-height:1.35;text-align:center}
+#sutikimas div{display:flex;gap:10px;margin-top:10px}
+#sutikimas .mygtukas{min-height:56px;font-size:20px}
+#keisti{padding:6px 2px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 footer{max-width:592px;margin:0 auto;padding:6px 16px 24px;font-size:15px;line-height:1.45;font-weight:600;color:#B5D0D7;text-align:center}
 [hidden]{display:none!important}
 
@@ -172,7 +177,7 @@ footer{max-width:592px;margin:0 auto;padding:6px 16px 24px;font-size:15px;line-h
   <div class="eiga" id="eiga" aria-hidden="true" hidden><i></i></div>
 </header>
 <main id="app"></main>
-<footer id="apacia">Sukurta su dirbtiniu intelektu. Tai eksperimentinis puslapis, jame gali būti klaidų. Programą kuria ir veda Robotikos akademija (BrAIn Club Jr). Puslapis be slapukų ir be vardų skaičiuoja apsilankymus ir tai, kaip juo naudojamasi.</footer>
+<footer id="apacia">Sukurta su dirbtiniu intelektu. Tai eksperimentinis puslapis, jame gali būti klaidų. Programą kuria ir veda Robotikos akademija (BrAIn Club Jr). Baigus testą, išsaugome tik rezultatą, trukmę ir laiką, be vardų. Apsilankymus skaičiuojame be slapukų. Paspaudus „Leisti“, „Microsoft Clarity“ įrašo ir paspaudimus bei slinkimą. <button type="button" id="keisti">Keisti pasirinkimą</button></footer>
 
 <script>
 /* ── Piešiniai ─────────────────────────────────────── */
@@ -230,7 +235,7 @@ function sekos() {                                                    // klausim
 
 /* ── Eiga ──────────────────────────────────────────── */
 const $ = s => document.querySelector(s), app = $('#app');
-let eile, nr, teisingi, praleista, zn, znGerai, nuo = 0;
+let eile, nr, teisingi, praleista, zn, znGerai, nuo = 0, pradetas = 0, kartas = 0;
 const ramiai = matchMedia('(prefers-reduced-motion:reduce)');
 
 function rodyk(html, klase = '', kiek = 0) {
@@ -253,9 +258,11 @@ function pradzia() {
   <ul class="punktai"><li>9 klausimai, apie 5 minutes.</li><li>Atsakote jūs. Nežinote? Klauskite vaiko.</li></ul>
   <div><p class="etikete">Vaikas pradeda garsiai:</p><p class="burbulas">Sveiki, aš Infogynėjas. Šiandien mokysiu jus.</p></div>
   <button class="mygtukas" data-v="pradeti">Pradėti</button>
-  <p class="smulkus">Vardo ir el. pašto neklausiame.</p>`, 'pradzia');
+  <p class="smulkus">Vardo ir el. pašto neklausiame.</p>
+  <div id="sutikimas"></div>`, 'pradzia');
+  klauskSutikimo();
 }
-function pradeti() { eile = sekos(); nr = teisingi = 0; praleista = []; klausimas(); }
+function pradeti() { eile = sekos(); nr = teisingi = 0; praleista = []; pradetas = performance.now(); klausimas(); }
 
 const H1K = 'Kokį klausimą Info\u00a0Gynėjas užduoda sau, prieš ką nors parodydamas internete?';
 function klausimas() {
@@ -312,7 +319,8 @@ const veiksmai = {
     $('[data-v=tikrinu]').remove(); $('[data-v=rezultatas]').hidden = false; nuo = performance.now();
     $('.didysis').focus({ preventScroll: true });
   },
-  rezultatas
+  rezultatas,
+  leisti: () => rinkis('taip'), neleisti: () => rinkis('ne')
 };
 function prisimink() {
   rodyk(`<div class="kortele">${baitas}<h2 tabindex="-1">Dar kartą, be užuominų</h2>${zr('Vaikui: pasidaryk žiūronus. Koks buvo pats pirmas klausimas?')}
@@ -326,9 +334,9 @@ function rezultatas() {
   <p>${visi ? 'Viskas teisingai. Jus mokė geras mokytojas.' : 'Paprašykite vaiko paaiškinti dar kartą:'}</p>
   ${visi ? '' : `<ul class="temos">${praleista.map(k => `<li><span>${k.tema}</span> <b>${k.p} pamoka</b></li>`).join('')}</ul>`}
   <div class="lekta"><img src="media/lekta.webp" alt="" width="160" height="190"><span>Mokytoja Lekta dėkoja, kad mokėtės kartu.</span></div>
-  <div class="lipdukas"><b>⭐⭐ Antras lipdukas</b>Kitoje pamokoje mentorius paklaus vaiko: „Kas laukė testo pabaigoje?“ Atsakymas: mokytoja Lekta.</div>
+  <div class="lipdukas"><b>⭐⭐ Antras lipdukas</b>Jis laukia vaiko kitoje pamokoje.</div>
   <button class="mygtukas tylus" data-v="pradeti">Bandyti dar kartą</button>`, 'rez');
-  window.bt && window.bt('value', { kas: 'baigta' });
+  uzregistruok();
 }
 
 app.addEventListener('click', e => {
@@ -336,7 +344,62 @@ app.addEventListener('click', e => {
   if (!b || b.disabled || performance.now() - nuo < 350) return;       // dvigubas bakstelėjimas neperšoka ekrano
   veiksmai[b.dataset.v](b);
 });
+
+/* ── Kiek testų atlikta ir kada ──────────────────────
+   1. Supabase lentelė bcjr_tevu_testas: viena eilutė kiekvienam baigtam testui. Laiką rašo serveris. Vardų, įrenginio ID ir IP nėra.
+   2. Anoniminis skaitiklis track.js: tik „baigta“.
+   3. „Microsoft Clarity“ (yi612dyhxe, irankis = p13-tevu-testas, įvykis tevu_testas_baigtas): tik paspaudus „Leisti“, kaip ir v2 puslapyje. */
+const SB = 'https://iiekmeylpppczicrsxho.supabase.co/rest/v1/bcjr_tevu_testas', SBR = 'sb_publishable_iJC59f30YJm7hU4OwZsLDQ_9FN-ygzF', EILE = 'ig-tevu-testas-eile', SUT = 'ig-sutikimas';
+const savas = /(^|\.)(krisvas333\.github\.io|infogynejai\.lt)$/.test(location.hostname), bandymas = /[?&](bandymas|nosend)\b/.test(location.search);
+const imk = (k, n) => { try { return localStorage.getItem(k) || n; } catch (e) { return n; } };
+const dek = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+let laukia = JSON.parse(imk(EILE, '[]')), siuncia = false, clarityVeikia = false;
+
+async function siusk() {                                               // be ryšio eilutė palaukia telefone ir išeina vėliau
+  if (siuncia || !savas || bandymas) return;
+  siuncia = true;
+  for (const r of [...laukia]) {
+    try {
+      const a = await fetch(SB, { method: 'POST', keepalive: true, headers: { apikey: SBR, Authorization: 'Bearer ' + SBR, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(r) });
+      if (!(a.ok || a.status === 409 || a.status === 400)) break;        // 409: jau įrašyta
+      laukia = laukia.filter(x => x.id !== r.id);
+    } catch (e) { break; }
+  }
+  dek(EILE, laukia.length ? JSON.stringify(laukia) : ''); siuncia = false;
+}
+function uzregistruok() {
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  const id = [...b].map((x, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + x.toString(16).padStart(2, '0')).join('');
+  laukia.push({ id, versija: 'tevu-testas-2026-12-17', teisingai: teisingi, klaidos: praleista.map(k => KL.indexOf(k) + 1), sekundes: Math.min(86400, Math.round((performance.now() - pradetas) / 1000)), kartojo: kartas++ > 0 });
+  laukia = laukia.slice(-20); dek(EILE, JSON.stringify(laukia)); siusk();
+  window.bt && window.bt('value', { kas: 'baigta' });
+  if (clarityVeikia) { clarity('set', 'teisingai', String(teisingi)); clarity('event', 'tevu_testas_baigtas'); clarity('upgrade', 'tevu_testas_baigtas'); }
+}
+addEventListener('online', siusk);
+
+function ijunkClarity() {
+  if (clarityVeikia || !savas) return;
+  clarityVeikia = true;
+  window.clarity = window.clarity || function () { (clarity.q = clarity.q || []).push(arguments); };
+  clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.clarity.ms/tag/yi612dyhxe'; document.head.append(s);
+  clarity('set', 'irankis', 'p13-tevu-testas'); clarity('set', 'rezimas', bandymas ? 'dev' : 'tevai');
+}
+function klauskSutikimo(vel) {
+  const d = $('#sutikimas'); if (!d) return;
+  d.innerHTML = imk(SUT, '') && !vel ? '' : `<p>Ar galime įrašyti paspaudimus ir slinkimą („Microsoft Clarity“)? Matysime, kur testas painus.</p><div><button class="mygtukas tylus" data-v="leisti">Leisti</button><button class="mygtukas tylus" data-v="neleisti">Ne</button></div>`;
+}
+function rinkis(v) {
+  dek(SUT, v);
+  if (v === 'taip') ijunkClarity();
+  else if (clarityVeikia) { clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); clarity('stop'); return location.reload(); }
+  klauskSutikimo();
+}
+$('#keisti').addEventListener('click', () => { if (!$('#sutikimas')) pradzia(); klauskSutikimo(true); $('#sutikimas').scrollIntoView({ block: 'center' }); });
+
 pradzia();
+if (imk(SUT, '') === 'taip') ijunkClarity();
+siusk();
 </script>
 </body>
 </html>
