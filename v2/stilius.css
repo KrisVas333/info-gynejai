@@ -324,3 +324,19 @@ a{color:inherit}
 .iv-zv{color:var(--ziburys);letter-spacing:2px}
 .iv-zv i{font-style:normal;opacity:.28}
 .ivert .iv-zo{flex-basis:100%;font-size:18px;color:#CFE6EA}
+
+/* ── Mentoriaus puslapis: tėvų testas (ivertinimai.js) ── */
+.tevu-stat{margin-top:16px;padding:22px clamp(20px,2.6vw,34px) 26px;border-radius:24px;background:var(--naktis-2);font-size:19px;font-weight:700}
+.tevu-stat h3{font-size:clamp(26px,3vw,34px)}
+.tevu-stat h4{margin:20px 0 4px;font:800 22px/1.2 var(--antraste);color:var(--ziburys)}
+.tevu-stat p{margin:8px 0 0;color:#CFE6EA}
+.tevu-stat p b{color:#fff}
+.tevu-stat ol{list-style:none;margin:0;padding:0}
+.tevu-stat li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:baseline;padding:12px 0}
+.tevu-stat li+li{border-top:1px solid #2F6377}
+.tevu-stat li small{display:block;font-size:16.5px;font-weight:600;color:#CFE6EA}
+.tevu-stat li b{font:800 21px/1.2 var(--antraste);color:var(--ziburys);white-space:nowrap}
+.tevu-stat li>i{grid-column:1/-1;height:8px;border-radius:4px;background:#0B2B39;overflow:hidden}
+.tevu-stat li>i>i{display:block;height:100%;background:var(--ziburys);border-radius:4px}
+.tevu-stat .nulis b{color:#CFE6EA}
+.tevu-stat .nulis>i{display:none}
