@@ -5,7 +5,7 @@
 (function () {
   var ADRESAS = window.IG_ADRESAS || 'https://iiekmeylpppczicrsxho.supabase.co/rest/v1/', RAKTAS = 'sb_publishable_iJC59f30YJm7hU4OwZsLDQ_9FN-ygzF';
   var ZAIDIMAI = { 2: 'klavisu-sokis', 4: 'miste-runner', 5: 'baito-vizorius', 6: 'kaukiu-vartai', 7: 'klaido-begimas', 9: 'kas-po-kauke', 10: 'dziungliu-obis', 11: 'reklamu-urvas' };
-  var ZODZIAI = { juokinga: '😂 juokinga', daug: '🏃 daug judėjom', ismokau: '💡 išmokom naują', sunku: '😵 per sunku', nuobodu: '🥱 nuobodu' };
+  var ZODZIAI = { juokinga: '😂 juokinga', daug: '🏃 daug judėjom', ismokau: '💡 išmokau kažko naujo', sunku: '😵 per sunku', nuobodu: '🥱 nuobodu' };
   var mentorius = /mentorius/.test(location.pathname), duom = null, zodz = [];
   function imk(kas) {
     return fetch(ADRESAS + kas, { headers: { apikey: RAKTAS, Authorization: 'Bearer ' + RAKTAS }, cache: 'no-store' })

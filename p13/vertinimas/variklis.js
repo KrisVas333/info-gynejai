@@ -16,7 +16,7 @@ const T = {                                   // bendros eilutės; g — media/b
   zoP:      { t: 'Kaip buvo pamokoje? Rinkitės!' },
   juokinga: { t: 'juokinga', e: '😂' },
   daug:     { t: 'daug judėjom', e: '🏃' },
-  ismokau:  { t: 'išmokom naują', e: '💡' },
+  ismokau:  { t: 'išmokau kažko naujo', e: '💡' },
   sunku:    { t: 'per sunku', e: '😵' },
   nuobodu:  { t: 'nuobodu', e: '🥱' },
   keiskit:  { t: 'Apsikeiskit!' },
@@ -28,7 +28,7 @@ const T = {                                   // bendros eilutės; g — media/b
   kodel:    { t: 'Kodėl?' },
   rJuok:    { t: 'juokinga', e: '😂', s: 'nes buvo juokinga' },
   rDaug:    { t: 'daug judėjom', e: '🏃', s: 'nes daug judėjom' },
-  rIsm:     { t: 'išmokom naują', e: '💡', s: 'nes išmokom naują dalyką' },
+  rIsm:     { t: 'išmokau kažko naujo', e: '💡', s: 'nes išmokau kažko naujo' },
   rDra:     { t: 'su draugu', e: '🤝', s: 'nes dirbom kartu' },
   rSun:     { t: 'per sunku', e: '😵', s: 'nes buvo per sunku' },
   rNuo:     { t: 'nuobodu', e: '🥱', s: 'nes buvo nuobodu' },
@@ -105,8 +105,9 @@ function parinkLaida(n) {
 }
 
 /* ═══ Eilutės: pamokos T → bendras T; „pam:5“ ir „zai:5“ — pavadinimai ═══ */
-function E(k) {
-  const d = /^(pam|zai):(\d+)$/.exec(k);
+const E = k => { const e = E0(k), b = BALSAI[e.t]; return b ? { ...e, g: 'media/balsas/' + b } : e; };   // V4 įrašas pagal ekrano tekstą
+function E0(k) {
+  const d = /^(pam|zai):(\d+)$/.exec(k); if (k[0] === '=') return { t: k.slice(1) };   // „=tekstas“ – laisva eilutė
   if (d) { const L = P(d[2]), za = d[1] === 'zai', x = L.T[za ? 'pavZ' : 'pavP'] || {}; return { t: za ? L.zaidimas.pavadinimas : L.pavadinimas, g: x.g && md(d[2]) + x.g, p: md(d[2]) + (za ? L.zaidimas.pav : L.pav) }; }
   const l = LN && P(LN).T[k]; if (l) return { ...l, g: l.g && md(LN) + l.g };
   const b = T[k]; if (!b) throw new Error('nėra eilutės „' + k + '“');
@@ -259,6 +260,7 @@ function ikelk(n) {                             // kitos pamokos paveikslai įke
   const h = { ...H, sakyk: () => Promise.resolve(false), veliau: () => {} };
   try { P(n).KADRAI(h).forEach(k => { const a = document.createElement('div'); a.innerHTML = k.kadras(); const d = document.createElement('div'); d.innerHTML = a.innerHTML; b.append(a, d); k.ats(d, document.createElement('div'), () => false); }); } catch (e) {}
   for (const u of Object.values(P(n).UZD)) u.v.forEach(([, e]) => { if (/^media/.test(e)) { const i = new Image(); i.src = e; b.append(i); } });
+  for (const x of Object.values(P(n).T)) { const f = BALSAI[x.t]; if (f) fetch('media/balsas/' + f + '.mp3').catch(() => {}); }          // balsai iš anksto
   for (const k of ['pam:' + n, ...(P(n).zaidimas ? ['zai:' + n] : [])]) { const i = new Image(); i.src = E(k).p; b.append(i); }
   LN = l0; H.m = m0;
 }
@@ -282,7 +284,7 @@ const uzduotis = (n, r, g) => new Promise(gata => {
   const kitos = Math.random() < .5 ? [1, 2] : [2, 1], eile = [0, 1, 2].map(i => i === v ? 0 : kitos.shift());
   const sak = esc(u.kl).replace('___', '<b class="tarpas">?</b>');
   teisK = kl + 0;
-  M.innerHTML = `<div class="uzd"><div class="kadras ${K1.zal ? 'zal' : ''}">${u.k ? `<img class="pilnas" src="${u.k}" alt="">` : K1.kadras()}</div><div class="eil" data-e="${kl}"><div class="${/^Didžioji/.test(u.kl) ? 'klaida' + (u.kl.length > 66 ? ' ilga' : '') : 'ukl'}">${sak}</div>${spk(kl)}</div>
+  M.innerHTML = `<div class="uzd"><div class="kadras ${K1.zal ? 'zal' : ''}">${u.k ? `<img class="pilnas" src="${u.k}" alt="">` : K1.kadras()}</div><div class="eil" data-e="${kl}"><div class="${/^Didžioji/.test(u.kl) ? 'klaida' + (u.kl.length > 64 ? ' ilga' : '') : 'ukl' + (u.kl.length > 50 ? ' ilga' : '')}">${sak}</div>${spk(kl)}</div>
     <div class="tark" id="tark">${eil(tark, 'div')}</div><div class="zod laukia">${eile.map(i => korta(kl + i)).join('')}</div></div>`;
   const kort = M.querySelector('.zod'), klaidingos = () => [...kort.querySelectorAll('.pick')].filter(b => b.dataset.k !== teisK && !b.disabled);
   let jau = false;
@@ -299,7 +301,7 @@ const uzduotis = (n, r, g) => new Promise(gata => {
     if (r === 'b') gata();                                                                          // po didžiosios klaidos mygtukas matomas iš karto
     await Promise.all([sakyk(x.k), new Promise(r => po(r, Math.min(5500, trukme(x.k) * 1000 + 500)))]); gata();
   });
-  sakyk(kl, tark);
+  sakyk(kl, tark, ...eile.map(i => kl + i));                                                        // ir visi trys variantai – neskaitantiems; paspaudus nutyla
 });
 
 /* ─── vertinimas: vienas ekranas, bendras poros atsakymas ─── */
@@ -411,10 +413,10 @@ function sakinys(z) {
   return a + (z.kodel ? `, ${T[z.kodel].s}.` : '.') + (z.nor ? ` Norim daugiau ${T[z.nor].t}.` : '');
 }
 const zinute = c => () => {
-  const z = Zn(c), be = !ltBalsas(true);
+  const z = Zn(c), be = false;
   M.innerHTML = eil('zinute') + `<div class="zin"><p>${esc(sakinys(z))}</p><button class="spk ${be ? 'be' : ''}" id="kl" aria-label="Klausyk žinutės" title="${be ? 'Įrašo dar nėra' : 'Klausyk'}">🔊</button></div>
     <div class="apacia">${mygt('kei', 'keisti', '↺ ', '', 'pilkas')}${mygt('ok', 'tinka', '✔ ')}</div>`;
-  const skaityk = () => { tylos(); viena(null, sakinys(z)); };
+  const skaityk = () => sakyk(...(z.kas === 'pNie' ? ['=Mums niekas nepatiko'] : ['=Mums labiausiai patiko ' + (z.kas.startsWith('zai') ? 'žaidimas' : 'pamoka'), z.kas]), ...(z.kodel ? ['=' + T[z.kodel].s] : []), ...(z.nor ? ['=Norim daugiau', z.nor] : []));
   $('#kl').onclick = skaityk; $('#ok').onclick = () => toliau(); $('#kei').onclick = () => toliau(-3);
   sakyk('zinute').then(v => v && skaityk());
 };

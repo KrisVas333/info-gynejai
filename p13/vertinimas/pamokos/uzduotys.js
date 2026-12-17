@@ -4,10 +4,10 @@
 {
 const U = {
   p1: { a: { i: 1, kl: 'Ko Klaidas ieško džiunglėse?', v: [['Dingailės', 'media/p1/dingaile.jpg'], ['Mistės', 'media/p8/miste.webp'], ['Baito', 'media/p8/baitas.webp']] },
-        b: { i: 2, kl: 'Ekranas, dėžė, ___: vienas, du, trys!', v: [['ENTER', '⏎'], ['ESC', '⎋'], ['TARPAS', '▬']] } },
-  p2: { a: { i: 2, kl: 'Kuris klavišas ištrina raidę?', v: [['Backspace', '⌫'], ['Enter', '⏎'], ['Tarpas', '▬']] },
+        b: { i: 2, kl: 'Skaitmeniniame pasaulyje tyko daug pavojų. Kas čia yra pavojus?', v: [['apgaulės', '🎣'], ['gėlės', '🌸'], ['kelio ženklai', '🚸']] } },
+  p2: { a: { i: 2, kl: 'Kuris klavišas ištrina raidę?', v: [['Backspace', '⌫'], ['Enter', '⏎'], ['Tarpas', '<i></i>']] },
         b: { i: 1, kl: 'Didžioji Klaido klaida buvo — jis nelaukė ir spaudinėjo ___ iš eilės.', v: [['viską', '🎹'], ['raides', '🔤'], ['skaičius', '🔢']] } },
-  p3: { a: { i: 2, kl: 'Kurio klavišo reikia tarp žodžių?', v: [['Tarpo', '▬'], ['Enter', '⏎'], ['Backspace', '⌫']] },
+  p3: { a: { i: 2, kl: 'Kurio klavišo reikia tarp žodžių?', v: [['Tarpo', '<i></i>'], ['Enter', '⏎'], ['Backspace', '⌫']] },
         b: { i: 1, kl: 'Didžioji Mistės klaida buvo — ji norėjo padėti, bet pati dar ___ pakankamai.', v: [['nežinojo', '🤔'], ['nepailsėjo', '😴'], ['nepavalgė', '🍎']] } },
   p4: { a: { i: 2, kl: 'Kuris slaptažodis stipriausias?', v: [['Zuikispicamedis7', '🔑'], ['Klaidas', '🔑'], ['123456', '🔑']] },
         b: { i: 1, kl: 'Didžioji Klaido klaida buvo — jis naudojo ___ raktą viskam.', v: [['tą patį', '🔑'], ['svetimą', '👤'], ['per mažą', '🤏']] } },

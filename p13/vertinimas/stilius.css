@@ -242,3 +242,5 @@ main>.apacia#vg{min-height:11rem}
 .uzd .kort .pick.ne{animation:dreba .4s}
 .uzd .kort .pick.mirksi{border-color:var(--green)}
 @keyframes dreba{25%{transform:translateX(-1.4rem)}75%{transform:translateX(1.4rem)}}
+.uzd .ukl.ilga{font-size:5.2rem;max-width:120rem}
+.uzd .kort .pick .e>i{display:inline-block;width:22rem;height:6.4rem;border:.8rem solid #1b1440;border-top-width:.4rem;border-bottom-width:1.8rem;border-radius:1.6rem;vertical-align:middle}
