@@ -204,5 +204,8 @@ window.BALSAI = {
 "Skaitmeniniame pasaulyje tyko daug pavojų. Kas čia yra pavojus?": "b209",
 "apgaulės": "b210",
 "gėlės": "b211",
-"kelio ženklai": "b212"
+"kelio ženklai": "b212",
+"Pertrauka! Atsistojam!": "b213",
+"Žiūrim į didelį ekraną!": "b214",
+"Tęsiam": "b215"
 };

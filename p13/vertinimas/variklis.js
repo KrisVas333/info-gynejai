@@ -48,7 +48,10 @@ const T = {                                   // bendros eilutės; g — media/b
   aciu:     { t: 'Ačiū už jūsų nuomonę!' },
   jega:     { t: 'Info gynyba – jėga!', g: 'v-jega' },
   zaidK:    { t: 'Žaidžiam' },
-  isnaujo:  { t: 'Iš naujo' }
+  isnaujo:  { t: 'Iš naujo' },
+  pertr:    { t: 'Pertrauka! Atsistojam!' },
+  ekranas:  { t: 'Žiūrim į didelį ekraną!' },
+  tesiam:   { t: 'Tęsiam' }
 };
 const ZODZIAI = ['juokinga', 'daug', 'ismokau', 'sunku', 'nuobodu'];
 const $ = s => document.querySelector(s), M = $('#m'), B = document.body;
@@ -93,7 +96,7 @@ let D, S, Z = [], nr = 0, karta = 0, valyk = null, kada = 0, apsauga = 0, LN = 0
 function pradek() {
   D = { m: { p: {}, zinute: null } };                       // viena nuomonė kompiuteriui: pora tariasi ir spaudžia kartu
   const L = N.pamokos, i = Math.max(0, L.indexOf(N.nuo));   // visi pradeda nuo 1 pamokos ir eina iš eilės (Gabrielius 2026-12-17)
-  S = { sesija: DUOMENYS.id(), eil: [...L.slice(i), ...L.slice(0, i)], ver: {}, finL: {}, fin: 0, kur: '', faktas: 0, laukta: 0, pertrauka: false, sek: {}, siusta: {} }; baigta = false;
+  S = { sesija: DUOMENYS.id(), eil: [...L.slice(i), ...L.slice(0, i)], ver: {}, finL: {}, fin: 0, kur: '', faktas: 0, laukta: 0, pertBuvo: false, pert: null, sek: {}, siusta: {} }; baigta = false;
 }
 const saugok = () => { try { if (S.fin && !baigta) localStorage.setItem(RAKTAS, JSON.stringify({ D, S, nr, v: laik(), o: V0 - R0, N: N.pamokos })); else localStorage.removeItem(RAKTAS); } catch (e) {} };
 const ivert = (c, n) => D[c].p[n] || (D[c].p[n] = { pz: 0, zz: 0, zodis: null, neb: false, nez: false });
@@ -101,7 +104,7 @@ const tempas = () => TP.tempas(S.faktas, S.laukta), vaiku = () => 1, liko = () =
 const arZ = n => !!P(n).zaidimas && S.ver[n] !== 'greita';
 function parinkLaida(n) {
   const i = S.eil.indexOf(n);
-  S.ver[n] = TP.laida({ T: liko(), liko: S.eil.slice(i).map(x => !!P(x).zaidimas), v: vaiku(), k: tempas(), pertrauka: !S.pertrauka && (laik() - S.prad) / 1000 < 17 * 60, po: i ? S.ver[S.eil[i - 1]] : '' });
+  S.ver[n] = TP.laida({ T: liko(), liko: S.eil.slice(i).map(x => !!P(x).zaidimas), v: vaiku(), k: tempas(), pertrauka: !S.pertBuvo && S.prad < pertKada() && laik() < pertKada(), po: i ? S.ver[S.eil[i - 1]] : '' });
 }
 
 /* ═══ Eilutės: pamokos T → bendras T; „pam:5“ ir „zai:5“ — pavadinimai ═══ */
@@ -179,18 +182,18 @@ function zingsniai() {
   g('Pabaiga', pabaiga, 0);
   return z.map(([n, vardas, f, e]) => ({ n, vardas, f, e }));
 }
-/* tempas: matuojam ne žaidimo žingsnius; ilga tyla (>55 s be pelės ir klavišų) — judesio pertrauka, ne lėtumas */
+/* tempas: matuojam ne žaidimo žingsnius; ilga tyla (>55 s be pelės ir klavišų) — ne lėtumas */
 let judejo = 0, tyla = 0;
-const judesys = () => { const t = laik(); if (judejo && nr && t - judejo > 55000 && Z[nr].vardas !== 'Žaidimas') { tyla += t - judejo; S.pertrauka = true; } judejo = t; };
+const judesys = () => { const t = laik(); if (judejo && nr && t - judejo > 55000 && Z[nr].vardas !== 'Žaidimas') { tyla += t - judejo; } judejo = t; };
 ['pointermove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, judesys, true));
 const laikm = [];
 function pamatuok() {
-  const z = Z[nr]; if (!z || !kada || !nr) return; judesys(); const t = laik() - kada;
+  const z = Z[nr]; if (!z || !kada || !nr || S.pert) return; judesys(); const t = laik() - kada;
   if (z.n && z.n < 99) S.sek[z.n] = (S.sek[z.n] || 0) + t / 1000;
   if (z.e) { S.faktas += Math.max(0, Math.min(t - tyla, 180000)) / 1000; S.laukta += z.e; }
 }
 function rodyk(i) {
-  pamatuok();
+  pamatuok(); S.pert = null;
   tylos(); if (valyk) { const f = valyk; valyk = null; f(); }
   laikm.splice(0).forEach(clearTimeout);
   karta++; Z = zingsniai(); nr = Math.max(0, Math.min(i, Z.length - 1)); kada = laik(); tyla = 0; judejo = kada;
@@ -349,7 +352,25 @@ function baik() {
 }
 setInterval(() => { if (S.fin && nr > 0 && !baigta && liko() <= 0) baik(); }, Math.max(60, 500 / G));
 
+/* ─── judesio pertrauka: visi kompiuteriai sustoja tą pačią minutę (pabaiga − KONFIG.pertrauka_liko_min) ir rodo į didelį ekraną (Gabrielius 2026-12-17).
+   „Tęsiam“ atsiranda po KONFIG.pertrauka_sek; pats puslapis netęsia. Grįžtam ten, kur sustojom; žaidimas, žaistas > 30 s, nekartojamas. ─── */
+const pertKada = () => S.fin - K.pertrauka_liko_min * 60000;
+function pertrauka() {
+  const i = Z[nr].vardas === 'Žaidimas' && frPr && laik() - frPr > 30000 ? nr + 1 : nr;
+  pamatuok(); S.pertBuvo = true; S.pert = { i, nuo: laik() }; uzdaryk(); rodykPertrauka();
+}
+function rodykPertrauka() {
+  tylos(); if (valyk) { const f = valyk; valyk = null; f(); }
+  laikm.splice(0).forEach(clearTimeout); karta++; kada = laik(); M.className = ''; $('#kas').innerHTML = ''; $('#eiga').innerHTML = zemelapis(); saugok();
+  M.innerHTML = `<div class="pertr"><img src="media/bendra/klaidas.webp" alt="Klaidas"><div>${eil('pertr')}${eil('ekranas', 'div')}<div class="didelis" aria-hidden="true">👀 📺</div></div></div><div class="apacia" id="pa"></div>`;
+  const g = gyvas(), i = S.pert.i;
+  laikm.push(po(() => { if (!g()) return; $('#pa').innerHTML = mygt('tes', 'tesiam', '▶ '); $('#tes').onclick = () => { cakt(); rodyk(i); }; }, Math.max(0, K.pertrauka_sek * 1000 - (laik() - S.pert.nuo))));
+  sakyk('pertr', 'ekranas');
+}
+setInterval(() => { if (S.fin && nr > 0 && !baigta && !S.pertBuvo && Z[nr].vardas !== 'Pabaiga' && S.prad < pertKada() && laik() >= pertKada() && laik() < pertKada() + 120000) pertrauka(); }, Math.max(60, 250 / G));
+
 /* ─── žaidimas ─── */
+let frPr = 0;                                 // kada pradėtas dabartinis žaidimas
 let fr = null, frN = 0, frOk = false, frLaukia = null, frZaid = null;
 function ruoskZaidima(n) { if (frN === n) return; ismeskZaidima(); frN = n; fr = document.createElement('iframe'); fr.title = P(n).zaidimas.pavadinimas; fr.allow = 'autoplay'; fr.src = P(n).zaidimas.failas; $('#zaid').append(fr); }
 function ismeskZaidima() { $('#zaid').classList.remove('matosi'); if (fr) fr.remove(); fr = null; frN = 0; frOk = false; frLaukia = frZaid = null; }
@@ -360,7 +381,7 @@ addEventListener('message', e => {
   if (e.data === 'meniu') meniu();
 });
 const zaisk = () => () => {
-  const L = P(LN).zaidimas, SK = 60, ln = LN, g = gyvas(), t00 = performance.now(); let t0 = 0, iv = 0, tt = 0, bg = false, kt = false;
+  const L = P(LN).zaidimas, SK = 60, ln = LN, g = gyvas(), t00 = performance.now(); let t0 = 0, iv = 0, tt = 0, bg = false, kt = false; frPr = 0;
   $('#eiga').innerHTML = '';
   M.innerHTML = `<div class="zjuosta"><span id="kz" class="eil"><span>${esc(L.pavadinimas)}</span></span><div class="laikas"><i></i></div><span class="sek" id="sk" role="timer" aria-label="Liko sekundžių">${SK}</span>${L.kvietimas ? spk(L.kvietimas) : ''}</div>`;
   const nuimk = () => document.querySelectorAll('.toast').forEach(x => x.remove());
@@ -370,7 +391,7 @@ const zaisk = () => () => {
     toast('Laikas!<br>Einam toliau!', 'n', 0); sakyk('laikas'); tt = po(() => g() && toliau(), 2300);
   };
   frZaid = () => {
-    if (t0) return; t0 = laik(); (window.__ikiZaidimo = window.__ikiZaidimo || {})[ln] = Math.round(performance.now() - t00);
+    if (t0) return; t0 = frPr = laik(); (window.__ikiZaidimo = window.__ikiZaidimo || {})[ln] = Math.round(performance.now() - t00);
     iv = setInterval(() => {
       const l = SK - (laik() - t0) / 1000; $('#sk').textContent = Math.max(0, Math.ceil(l)); M.querySelector('.laikas i').style.width = Math.max(0, l / SK * 100) + '%';
       if (!kt && l <= SK / 2) { kt = true; toast('🔁 Apsikeiskit!', 'mm', 2200); if (turi('keiskit')) sakyk('keiskit'); }   // pelę perima draugas
@@ -458,7 +479,7 @@ function meniu() {
       <div class="nst"><b>Baigiam</b><input id="bgl" placeholder="14:14" maxlength="5" aria-label="Kada baigiam, valandos ir minutės" value="${esc(bg)}"><button class="pr" id="bgok">Nustatyti laiką</button><span></span><button id="ats">Šios poros atsakymai</button></div>
       <h3>Kurias pamokas vertina šis kompiuteris?</h3><div class="nst">${mg('data-v="v"', 'Visas', yra(A))}${mg('data-v="1"', '1–6', yra(b1))}${mg('data-v="2"', '7–11', yra(b2))}<span></span>${A.map(n => mg(`data-p="${n}"`, n, p.has(n))).join('')}</div>
       <h3>Nuo kurios pamokos pradėti?</h3><div class="nst">${mg('data-u="0"', 'Nuo pirmos', !nuo)}${[...p].sort((a, b) => a - b).map(n => mg(`data-u="${n}"`, n, nuo === n)).join('')}<span></span><button class="pr" id="taik" ${p.size ? '' : 'disabled'}>Pradėti iš naujo</button></div>
-      <h3>Eiti į žingsnį (atsakymai lieka)</h3><div class="nst">${mg('data-g="0"', 'Pradžia', gr === 0)}${S.eil.map(n => mg(`data-g="${n}"`, n, gr === n)).join('')}${mg('data-g="99"', 'Žinutė', gr === 99)}</div>
+      <h3>Eiti į žingsnį (atsakymai lieka)</h3><div class="nst">${mg('data-g="0"', 'Pradžia', gr === 0)}${S.eil.map(n => mg(`data-g="${n}"`, n, gr === n)).join('')}${mg('data-g="99"', 'Žinutė', gr === 99)}<button id="prt" ${S.fin && nr && !baigta ? '' : 'disabled'}>Pertrauka</button></div>
       <div class="mn">${Z.map((z, i) => z.n === gr ? `<button data-i="${i}">${z.vardas}</button>` : '').join('')}</div>`);
     const ant = (q, f) => $('#lang').querySelectorAll(q).forEach(b => b.onclick = () => f(b.dataset));
     ant('[data-v]', d => { p = new Set(d.v === 'v' ? A : d.v === '1' ? b1 : b2); pie(); });
@@ -466,7 +487,7 @@ function meniu() {
     ant('[data-u]', d => { nuo = +d.u; pie(); });
     ant('[data-g]', d => { gr = +d.g; pie(); });
     ant('[data-i]', d => { uzdaryk(); if (!S.fin) { S.prad = laik(); [S.fin, S.kur] = pabaigosLaikas(); } rodyk(+d.i); });
-    $('#ats').onclick = mentorius; $('#bgl').oninput = e => { bg = e.target.value; };
+    $('#prt').onclick = pertrauka; $('#ats').onclick = mentorius; $('#bgl').oninput = e => { bg = e.target.value; };
     $('#bgok').onclick = () => { N.baigiam = galVal(bg); bg = N.baigiam; if (S.fin) { [S.fin, S.kur] = pabaigosLaikas(); saugok(); } pie(); };
     $('#taik').onclick = () => { N.pamokos = VISOS.filter(n => p.has(n)); N.nuo = nuo; uzdaryk(); ismeskZaidima(); isNaujo(); };
   };
@@ -491,5 +512,5 @@ try {
   }
 } catch (e) {}
 window.__v = { ikelk, ikelta, T, N, VISOS, D: () => D, S: () => S, kur: () => Z[nr].vardas, n: () => Z[nr].n, teis: () => teisK, nr: () => nr, Z: () => Z.map(z => [z.n, z.vardas]), viso: () => Z.length, rodyk, toliau, liko, tempas, G };
-rodyk(nr);
+if (S.pert) { Z = zingsniai(); LN = Z[nr].n > 0 && Z[nr].n < 99 ? Z[nr].n : 0; H.m = LN ? md(LN) : ''; rodykPertrauka(); } else rodyk(nr);
 }

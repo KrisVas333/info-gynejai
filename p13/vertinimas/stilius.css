@@ -244,3 +244,11 @@ main>.apacia#vg{min-height:11rem}
 @keyframes dreba{25%{transform:translateX(-1.4rem)}75%{transform:translateX(1.4rem)}}
 .uzd .ukl.ilga{font-size:5.2rem;max-width:120rem}
 .uzd .kort .pick .e>i{display:inline-block;width:22rem;height:6.4rem;border:.8rem solid #1b1440;border-top-width:.4rem;border-bottom-width:1.8rem;border-radius:1.6rem;vertical-align:middle}
+/* judesio pertrauka */
+.pertr{display:flex;align-items:center;justify-content:center;gap:8rem}
+.pertr img{height:62rem}
+.pertr>div{display:flex;flex-direction:column;align-items:center;gap:4rem}
+.pertr h1{font-size:9.5rem}
+.pertr .eil>div{font-size:7.5rem;font-weight:900}
+.pertr .didelis{font-size:20rem;line-height:1.1}
+main:has(.pertr)>.apacia{min-height:13rem}
