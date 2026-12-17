@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tėvų testas · Info Gynėjai</title>
+<meta name="theme-color" content="#0B3A2C">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="brainclub" data-artifact="info-gynejai-p13-tevu-testas" data-kind="quiz"></script>
+<style>
+@font-face{font-family:"Baloo 2";src:url(media/baloo2-latin-ext.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Baloo 2";src:url(media/baloo2-latin.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";src:url(media/nunito-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";src:url(media/nunito-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --giria:#0B3A2C;--lapas:#17704A;--naktis:#08222E;--naktis-2:#103848;--linija:#3B7389;
+  --ziburys:#FFD84D;--zydra:#37C8D6;--rasalas:#10261F;--mieta:#D8F3DD;
+  --antraste:"Baloo 2","Nunito","Trebuchet MS",sans-serif;
+  --tekstas:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding:70px 0 16px}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--naktis);color:#fff;font:600 19px/1.4 var(--tekstas);display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,34,46,.62) 0,var(--naktis) 78%),url(media/naktis.webp) 50% 0/auto 62vh no-repeat,var(--naktis)}
+body.ramu::before{background:var(--naktis)}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2{font-family:var(--antraste);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+img,svg{display:block}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--zydra);outline-offset:3px}
+
+/* Viršus */
+.virsus{position:sticky;top:0;z-index:5;background:var(--giria)}
+.virsus .vidus{max-width:592px;margin:0 auto;padding:0 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zenklas{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--antraste);white-space:nowrap}
+.kiek{font:800 20px/1 var(--antraste);color:var(--ziburys);white-space:nowrap}
+.eiga{height:6px;background:rgba(255,255,255,.16)}
+.eiga i{display:block;height:100%;width:0;background:var(--ziburys);border-radius:0 3px 3px 0;transition:width .3s ease}
+
+main{flex:1;width:100%;max-width:592px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:14px}
+h2{font-size:26px}
+.etikete{font:800 18px/1.2 var(--antraste);color:var(--ziburys)}
+
+/* Mygtukai */
+.mygtukas{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:10px 22px;border:0;border-radius:16px;font:800 22px/1.1 var(--antraste);cursor:pointer;background:var(--ziburys);color:var(--rasalas);box-shadow:0 5px 0 #C79A12;transition:transform .16s ease,background-color .16s ease}
+.mygtukas:hover{background:#FFE27A}
+.mygtukas:active{transform:translateY(2px)}
+.tylus{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--linija)}
+.tylus:hover{background:rgba(255,255,255,.08)}
+.pasirinkimai{display:grid;gap:10px}
+.pas{position:relative;display:flex;align-items:center;width:100%;min-height:58px;padding:8px 40px 8px 16px;text-align:left;border:2px solid var(--linija);border-radius:16px;background:var(--naktis-2);color:#fff;font:800 18px/1.25 var(--tekstas);cursor:pointer;overflow-wrap:anywhere}
+.pas:hover:enabled{background:#17495C}
+.pas:disabled{cursor:default;opacity:.62}
+.pas.rinktas:disabled{opacity:1;border-style:dashed;border-color:#9CC3CF}
+.pas.gerai:disabled{opacity:1;background:var(--lapas);border:2px solid #7BEBA9;color:#fff}
+.pas.gerai::after{content:"✓";content:"✓" / "";position:absolute;right:12px;top:50%;margin-top:-13px;font:800 26px/1 var(--antraste);color:#B9FFD3}
+.du{grid-template-columns:1fr 1fr}
+.du .pas{flex-direction:column;justify-content:center;gap:2px;min-height:72px;padding:8px 10px;font:800 26px/1 var(--antraste);text-align:center}
+.du .pas small{font:700 18px/1.1 var(--tekstas)}
+
+/* Paaiškinimas */
+.ats:empty{display:none}
+.ats{background:var(--mieta);color:var(--rasalas);border-radius:18px;padding:12px 14px;text-align:center;text-wrap:pretty}
+.ats strong{display:block;font:800 23px/1.15 var(--antraste)}
+.vaikas{margin-top:8px;padding-top:8px;border-top:2px dotted #7DB892;font-size:18px;line-height:1.3}
+.vaikas b{display:block;font-weight:800}
+
+/* Telefonas */
+.telefonas{align-self:center;width:min(100%,330px);border:8px solid #02090D;border-bottom:0;border-radius:34px 34px 0 0;box-shadow:0 0 0 2px #4A6570;position:relative;margin:2px 4px 0;color:#16232B}
+.telefonas::before{content:"";position:absolute;right:-13px;top:64px;width:4px;height:40px;border-radius:0 3px 3px 0;background:#4A6570}
+.ekranas{background:#F3F6F8;border-radius:26px 26px 0 0;overflow:hidden}
+.juosta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:26px;padding:0 18px;font:800 14px/1 var(--tekstas);color:#16232B}
+.juosta i{width:70px;height:16px;border-radius:9px;background:#02090D}
+.juosta svg{justify-self:end}
+.kas{display:flex;align-items:center;gap:10px;padding:5px 14px 7px;background:#fff;border-bottom:1px solid #D7DEE3;font-weight:800;font-size:18px;line-height:1.2}
+.pokalbis{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+.zinute{text-wrap:balance;background:#DDE5EA;border-radius:18px 18px 18px 5px;padding:8px 14px;max-width:100%;font-size:18px;line-height:1.3;font-weight:700}
+.srautas{height:168px;justify-content:flex-end;overflow:hidden}
+.srautas .zinute{flex:none}
+.srautas .sena{background:#E9EEF1;color:#5A6972}
+.forma{padding:12px 18px 20px;text-align:center}
+.forma b,.skelb b{display:block;font:800 23px/1.15 var(--antraste)}
+.laukas{display:flex;align-items:center;justify-content:space-between;height:50px;margin-top:12px;padding:0 14px;background:#fff;border:2px solid #8FA3AE;border-radius:12px}
+.laukas::before{content:"";width:2px;height:24px;background:#16232B}
+.zaid{background:linear-gradient(180deg,#8EDBF2,#CDF1E2)}
+.kviet{padding:10px 16px 16px;font-size:18px;line-height:1.3}
+.kviet>div{display:flex;gap:12px;align-items:center}
+.kviet b{font:800 20px/1.15 var(--antraste)}
+.nupiesti{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.nupiesti span,.pirkti{display:block;padding:9px 8px;border-radius:10px;background:#DDE5EA;font-weight:800;font-size:18px;line-height:1.1;text-align:center}
+.nupiesti span:first-child{background:#2B6BE4;color:#fff}
+.iskyla{margin:2px 14px 14px;padding:10px 12px 12px;background:#fff;border-radius:16px;text-align:center;font-size:19px;line-height:1.25;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.iskyla b{display:block;font:800 22px/1.15 var(--antraste);color:#5F45C9}
+.laikas{display:inline-flex;align-items:center;gap:6px;margin:7px 0 8px;padding:3px 12px;border-radius:99px;background:#FFE9D6;color:#8A3600;font-weight:800;font-size:18px}
+.pirkti{background:#1E9E5A;color:#fff;font:800 20px/1.1 var(--antraste);background:#17704A}
+.fonas{background:linear-gradient(180deg,#5C7C8B,#3E6457)}
+.fonas .juosta{color:#fff}
+.skelb{padding:8px 18px 20px;text-align:center;font-size:19px;line-height:1.3;font-weight:800;background:radial-gradient(circle at 12% 20%,#F2701D 0 5px,transparent 6px),radial-gradient(circle at 88% 14%,#5F45C9 0 5px,transparent 6px),radial-gradient(circle at 92% 62%,#17A1AE 0 5px,transparent 6px),radial-gradient(circle at 7% 70%,#17704A 0 5px,transparent 6px),#FFF1B8}
+.skelb span{display:block;font-size:40px;line-height:1.15}
+.skelb b{font-size:25px;margin-bottom:6px}
+.reklama{background:#FFF1B8}
+.kompas{align-self:center;width:min(100%,350px);height:auto}
+.esc{opacity:0}
+.parodyta .esc{opacity:1}
+
+/* Geltona kortelė: svarbiausias klausimas */
+.kortele{background:var(--ziburys);color:var(--rasalas);border-radius:26px;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 0 #C79A12}
+.kortele .etikete{align-self:flex-start;background:var(--rasalas);color:var(--ziburys);padding:8px 14px 6px;border-radius:12px}
+.kortele .baitas{align-self:center;width:auto;height:176px}
+.kortele h2{font-size:29px}
+.kortele .ziuronai{font-weight:800;font-size:20px;line-height:1.35}
+.kortele .mygtukas{background:var(--naktis);color:#fff;box-shadow:0 5px 0 #7A5D05}
+.kortele .mygtukas:hover{background:var(--naktis-2)}
+.kortele .tylus{background:transparent;color:var(--rasalas);box-shadow:inset 0 0 0 2px var(--rasalas)}
+.kortele .tylus:hover{background:rgba(255,255,255,.35)}
+.kortele :focus-visible{outline-color:#5F45C9}
+.kortele .pas{background:#fff;color:var(--rasalas);border-color:var(--rasalas)}
+.kortele .pas:hover:enabled{background:#FFF6D1}
+.kortele .pas.gerai:disabled{background:var(--lapas);border-color:var(--giria);color:#fff}
+.kortele .pas.rinktas:not(.gerai):disabled{border-color:var(--rasalas)}
+.salia{display:flex;align-items:center;gap:12px}
+.salia .baitas{height:104px;flex:none}
+.salia p{font-size:18px;line-height:1.3;font-weight:800}
+.didysis{font:800 clamp(42px,12.4vw,58px)/1.04 var(--antraste);letter-spacing:-.015em;text-align:center;text-wrap:balance}
+.didysis+p{text-align:center;font-weight:800;font-size:20px}
+
+/* Pradžia */
+h1{font-size:clamp(44px,12vw,62px);line-height:1.02}
+.pradzia{gap:18px;justify-content:center}
+.punktai{display:grid;gap:6px;font-size:20px;font-weight:700}
+.punktai li{padding-left:22px;position:relative}
+.punktai li::before{content:"";position:absolute;left:2px;top:.52em;width:10px;height:10px;border-radius:50%;background:var(--ziburys)}
+.burbulas{position:relative;margin:8px 0 20px;padding:16px 20px;background:#fff;color:var(--rasalas);border-radius:24px;font:800 23px/1.25 var(--antraste)}
+.burbulas::after{content:"";position:absolute;left:36px;bottom:-17px;border:solid transparent;border-width:18px 26px 0 0;border-top-color:#fff}
+.smulkus{font-size:16px;text-align:center;color:#CFE6EA}
+.yra2{display:block;margin-top:4px;font-size:27px;color:var(--ziburys)}
+.ilgas{font-size:21px;line-height:1.2}
+
+/* Rezultatas */
+.rez{gap:18px}
+.rez>.balas{font:800 clamp(76px,23vw,116px)/.95 var(--antraste);color:var(--ziburys);text-align:center;letter-spacing:-.02em}
+.balas:focus,.didysis:focus{outline:0}
+.rez>p{text-align:center;font-size:21px;font-weight:800;text-wrap:balance}
+.temos{display:grid;gap:8px}
+.temos li{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--naktis-2);border-radius:14px;padding:12px 16px;font-weight:700;line-height:1.3}
+.temos b{color:var(--ziburys);white-space:nowrap}
+.lekta{display:flex;align-items:center;justify-content:center;gap:16px;font:800 23px/1.2 var(--antraste)}
+.lekta img{height:190px;width:auto;flex:none}
+.lipdukas{background:var(--naktis-2);border:3px dashed var(--ziburys);border-radius:20px;padding:16px 18px;text-align:center;font-weight:700;line-height:1.4}
+.lipdukas b{display:block;margin-bottom:4px;font:800 25px/1.2 var(--antraste);color:var(--ziburys)}
+footer{max-width:592px;margin:0 auto;padding:6px 16px 24px;font-size:15px;line-height:1.45;font-weight:600;color:#B5D0D7;text-align:center}
+[hidden]{display:none!important}
+
+@media (min-width:1000px){body::before{background-size:auto,100% auto,auto}}
+@media (max-height:700px){.kompas{width:300px}.kortele .baitas{height:130px}.salia .baitas{height:84px}}
+@media (min-width:600px){h2{font-size:28px}}
+@media (prefers-reduced-motion:no-preference){
+  .ats:not(:empty),.nauja{animation:atsiranda .25s ease-out}
+  @keyframes atsiranda{from{opacity:0;transform:translateY(8px)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="virsus">
+  <div class="vidus"><span class="zenklas"><img src="media/baitas.webp" alt="" width="28" height="32"><span id="vardas">Info Gynėjai · tėvų testas</span></span><span class="kiek" id="kiek"></span></div>
+  <div class="eiga" id="eiga" aria-hidden="true" hidden><i></i></div>
+</header>
+<main id="app"></main>
+<footer id="apacia">Sukurta su dirbtiniu intelektu. Tai eksperimentinis puslapis, jame gali būti klaidų. Programą kuria ir veda Robotikos akademija (BrAIn Club Jr). Puslapis be slapukų ir be vardų skaičiuoja apsilankymus ir tai, kaip juo naudojamasi.</footer>
+
+<script>
+/* ── Piešiniai ─────────────────────────────────────── */
+const siluetas = d => `<svg width="${d}" height="${d}" viewBox="0 0 40 40" aria-hidden="true" style="flex:none"><circle cx="20" cy="20" r="20" fill="#B9C6CE"/><circle cx="20" cy="16" r="7" fill="#F3F6F8"/><path d="M6.5 34.5a14 12 0 0 1 27 0A20 20 0 0 1 20 40a20 20 0 0 1-13.500-5.500z" fill="#F3F6F8"/></svg>`;
+const telefonas = (turinys, klase = '') => `<div class="telefonas"><div class="ekranas ${klase}"><div class="juosta" aria-hidden="true"><span>18:40</span><i></i><svg width="44" height="13" viewBox="0 0 44 13" fill="currentColor"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><rect x="24.700" y="1.700" width="15" height="9.600" rx="2.500" fill="none" stroke="currentColor" stroke-width="1.400"/><rect x="27" y="4" width="9" height="5" rx="1"/><path d="M41 4.500h2v4h-2z"/></svg></div>${turinys}</div></div>`;
+const pokalbis = (kas, zinutes, klase = '') => `<div class="kas">${siluetas(32)}${kas}</div><div class="pokalbis ${klase}">${zinutes}</div>`;
+const klavisai = (() => { let s = ''; for (let e = 0; e < 4; e++) { const y = 172 + e * 10, k = 34 - e * 5, w = (350 - 2 * k) / 13; for (let i = 0; i < 13; i++) if (e < 3 || i < 3 || i > 8) s += `<rect x="${(k + i * w + 1).toFixed(1)}" y="${y}" width="${(w - 2.500).toFixed(1)}" height="7.500" rx="2" fill="#DCE5EA"/>`; if (e === 3) s += `<rect x="${(k + 3 * w + 1).toFixed(1)}" y="${y}" width="${(6 * w - 2.500).toFixed(1)}" height="7.500" rx="2" fill="#DCE5EA"/>`; } return s; })();
+const kompiuteris = `<svg class="kompas" viewBox="0 0 350 222" role="img" aria-label="Kompiuteris"><defs><clipPath id="ek"><rect x="48" y="9" width="254" height="148" rx="5"/></clipPath></defs>
+<rect x="40" y="1" width="270" height="165" rx="12" fill="#02090D" stroke="#4A6570" stroke-width="2"/>
+<g clip-path="url(#ek)"><rect x="48" y="9" width="254" height="148" fill="#7AD3F0"/><circle cx="262" cy="38" r="15" fill="#FFF1B8"/><path d="M48 112q50-46 96-12t84-14 74 12v60H48z" fill="#5FBF7A"/><path d="M48 132h254v26H48z" fill="#8A5A34"/><path d="M48 128h254v9H48z" fill="#2F9A55"/>
+<rect x="176" y="88" width="62" height="11" rx="4" fill="#8A5A34"/><rect x="176" y="84" width="62" height="7" rx="3" fill="#2F9A55"/>
+<g fill="#FFD84D" stroke="#C79A12" stroke-width="2"><circle cx="190" cy="70" r="7"/><circle cx="208" cy="70" r="7"/><circle cx="226" cy="70" r="7"/><circle cx="262" cy="114" r="7"/></g>
+<g><rect x="92" y="92" width="32" height="36" rx="9" fill="#5F45C9"/><circle cx="103" cy="106" r="5" fill="#fff"/><circle cx="116" cy="106" r="5" fill="#fff"/><circle cx="105" cy="107" r="2.300" fill="#111"/><circle cx="118" cy="107" r="2.300" fill="#111"/><path d="M103 117q7 5 13 0" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/></g>
+<path d="M62 22c-3-5-10-2-8 3 1 3 5 5 8 8 3-3 7-5 8-8 2-5-5-8-8-3zm21 0c-3-5-10-2-8 3 1 3 5 5 8 8 3-3 7-5 8-8 2-5-5-8-8-3zm21 0c-3-5-10-2-8 3 1 3 5 5 8 8 3-3 7-5 8-8 2-5-5-8-8-3z" fill="#F2701D"/></g>
+<path d="M40 167h270l34 46q2 8-8 8H14q-10 0-8-8z" fill="#8FA6B1"/>${klavisai}
+<g class="esc"><path d="M30 148 41 172" stroke="#7BEBA9" stroke-width="4" stroke-linecap="round"/><rect x="34" y="170" width="23" height="11" rx="3" fill="#17704A" stroke="#7BEBA9" stroke-width="3"/><rect x="2" y="116" width="62" height="34" rx="10" fill="#17704A" stroke="#7BEBA9" stroke-width="3"/><text x="33" y="140" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="22" fill="#fff">Esc</text></g></svg>`;
+const laikrodis = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.500" fill="#fff" stroke="currentColor" stroke-width="2.500"/><path d="M10 5.500V10l3 2" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>`;
+const akis = `<svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" fill="none" stroke="#5A6972" stroke-width="2.200"><path d="M1.500 9Q7 1.500 13 1.500T24.500 9Q19 16.500 13 16.500T1.500 9z"/><circle cx="13" cy="9" r="3.500"/></svg>`;
+
+/* ── Klausimai. Pirmas atsakymas „a“ sąraše yra teisingas, eilę sumaišo sekos() ── */
+const KL = [
+  { tipas: 'svarbus', a: ['„Ar tai padės mane surasti?“', '„Ar tai patiks mano draugams?“', '„Ar tai jau daro visi kiti?“'],
+    kodel: 'Jei atsakymas TAIP, tai slapta: tik vaikui ir tėvams. Slaptažodis irgi visada slaptas.', tema: 'klausimas „Ar tai padės mane surasti?“', p: 5 },
+  { tipas: 'pokalbis', tema: 'kas vieša, o kas slapta', p: 5, z: [
+    ['Kokius ledus mėgsti?', 0, 'Vieša. Ledus mėgsta daug kas.'],
+    ['Kur tu gyveni? Atsiųsiu dovanų 🎁', 1, 'Slapta. Adresas atveda prie durų.'],
+    ['Kada namie nėra tėvų?', 1, 'Slapta. Nepažįstamas žinotų, kada ateiti.'],
+    ['Koks tavo mėgstamiausias žaidimas?', 0, 'Vieša. Pagal žaidimą vaiko nesurasi.']] },
+  { etikete: 'Kompiuteryje', h: 'Žaidimas užėmė visą ekraną, kryželio nematyti. Kuris klavišas dažniausiai padeda išeiti?', vaizdas: kompiuteris,
+    a: ['Esc', 'Enter', 'Tarpas'], kodel: 'Esc yra klaviatūros kampe, viršuje kairėje. Paprašykite vaiko parodyti.', tema: 'kuris klavišas padeda išeiti', p: 2 },
+  { h: 'Kurį slaptažodį rinktumėtės?', vaizdas: telefonas(`<div class="forma"><b>Nauja paskyra.</b>Sukurkite slaptažodį.<div class="laukas">${akis}</div></div>`),
+    a: ['ZuikisPicaMedis7', 'Katinas2015', 'Tą patį, kurį naudoju visur'], kodel: 'Ilgas slaptažodis stipresnis. O tas pats visur yra vienas raktas visoms durims.', vaikas: '„Klaidas naudojo tą patį raktą viskam.“', tema: 'stiprus slaptažodis', p: 4 },
+  { h: 'Kuris slapyvardis yra gera kaukė?', vaizdas: telefonas(`<div class="forma"><b>Sukurk slapyvardį</b><div class="laukas"></div></div>`, 'zaid'),
+    a: ['GeltonasDramblys', 'Matas2018', 'MatasVilnius'], kodel: 'Vardas, gimimo metai ir miestas padeda surasti. Dramblys neišduoda nieko.', vaikas: '„Gera kaukė neišduoda, kas aš.“', tema: 'slapyvardis yra kaukė', p: 6 },
+  { h: 'Ką darote?', vaizdas: telefonas(`<div class="kviet"><div>${siluetas(60)}<b>Kvietimas draugauti<br>Ieva</b></div><p style="margin-top:8px">Bendrų draugų: 0. Paskyra sukurta prieš savaitę.</p><div class="nupiesti" aria-hidden="true" style="display:grid"><span>Priimti</span><span>Atmesti</span></div></div>`),
+    a: ['Nepriimu, nes nepažįstu', 'Priimu ir pažiūriu, kas čia', 'Parašau ir paklausiu, kas čia'], kodel: 'Nuotrauka ir vardas gali būti kaukė. Po ja gali slėptis bet kas, net botas.', vaikas: '„Didžioji Klaido klaida: patikėjo pirmu protingu balsu.“', tema: 'nepažįstami ir botai', p: 9 },
+  { virs: 'Vaikas parodo jums šią žinutę.', h: 'Ką sakote pirmiausia?', vaizdas: telefonas(pokalbis('Drakonas77', '<p class="zinute">Atsiųsk savo nuotrauką, padarysiu tau gražų avatarą 😊</p>')),
+    a: ['„Ačiū, kad parodei. Padėsiu.“', '„Viskas, šito žaidimo nebežaisi.“', '„Siųsk tokią, kur nematyti veido.“'], kodel: 'Jei padėkosite, vaikas ateis ir kitą kartą. Toliau kartu: neatsakykite, užblokuokite, praneškite.', vaikas: '„STOP ir pasakau suaugusiam.“', tema: 'ką daryti pamačius pavojaus ženklą', p: 9 },
+  { h: 'Vaikas prašo nupirkti dabar. Ką darote?', vaizdas: telefonas(`<div class="iskyla"><b>Ypatingas pasiūlymas!</b>500 deimantų tik 9,99 €<br><span class="laikas">${laikrodis}Liko 05:00</span><span class="pirkti" aria-hidden="true">PIRKTI</span></div>`, 'fonas'),
+    a: ['Nusprendžiame rytoj, be laikrodžio', 'Perkame dabar, kol pigiau', 'Perkame tik pusę deimantų'], kodel: 'Skubant lengva suklysti. Telefono nustatymuose galite įjungti, kad kiekvieną pirkinį patvirtintumėte jūs.', vaikas: '„Laikrodis skubina. Tai triukas!“', tema: 'kodėl laikrodis skubina', p: 10 },
+  { h: 'Ką darote?', vaizdas: telefonas(`<div class="skelb"><span aria-hidden="true">🎉</span><b>Sveikiname! Laimėjote telefoną!</b>Sumokėkite tik 2 € už pristatymą.</div>`, 'reklama'),
+    a: ['Uždarau ir nieko nerašau', 'Sumoku, juk tik 2 €', 'Įrašau tik telefono numerį'], kodel: 'Tikras prizas neprašo skubiai mokėti. Čia kažkam reikia jūsų duomenų.', vaikas: '„Klaidas pirko viską, ką matė reklamose.“', tema: 'kaip atpažinti reklamą', p: 11 }
+];
+const TREJI = KL.map((k, i) => k.a ? i : -1).filter(i => i >= 0);      // klausimai su trimis atsakymais
+
+/* ── Teisingo atsakymo vietos: niekada dvi iš eilės, be ABAB ir ABCABC, kiekviena vieta 2–3 kartus ── */
+const tinka = s => s.every((v, i) => v !== s[i - 1] && !(i > 2 && v === s[i - 2] && s[i - 1] === s[i - 3]) && !(i > 4 && v === s[i - 3] && s[i - 1] === s[i - 4] && s[i - 2] === s[i - 5]))
+  && [0, 1, 2].every(v => { const n = s.filter(x => x === v).length; return n >= Math.floor(s.length / 3) && n <= Math.ceil(s.length / 3); });
+function vietos() { let s; do s = TREJI.map(() => Math.floor(Math.random() * 3)); while (!tinka(s)); return s; }
+function sekos() {                                                    // klausimo nr. → rodomų atsakymų eilė (0 = teisingas)
+  const v = vietos(), o = {};
+  TREJI.forEach((k, i) => { const kiti = Math.random() < .5 ? [1, 2] : [2, 1]; kiti.splice(v[i], 0, 0); o[k] = kiti; });
+  return o;
+}
+
+/* ── Eiga ──────────────────────────────────────────── */
+const $ = s => document.querySelector(s), app = $('#app');
+let eile, nr, teisingi, praleista, zn, znGerai, nuo = 0;
+const ramiai = matchMedia('(prefers-reduced-motion:reduce)');
+
+function rodyk(html, klase = '', kiek = 0) {
+  app.className = klase; app.innerHTML = html;
+  document.body.classList.toggle('ramu', !!kiek || klase === 'ramu');
+  $('#vardas').textContent = klase === 'pradzia' ? 'Info Gynėjai · tėvų testas' : 'Info Gynėjai';
+  $('#kiek').textContent = kiek ? kiek + ' iš ' + KL.length : '';
+  $('#eiga').hidden = !kiek; $('#eiga i').style.width = kiek / KL.length * 100 + '%';
+  $('#apacia').hidden = !/pradzia|rez/.test(klase);
+  nuo = performance.now(); scrollTo(0, 0);
+  const f = app.querySelector('[tabindex="-1"]'); if (f && klase !== 'pradzia') f.focus({ preventScroll: true });
+}
+const atsakymai = k => `<div class="pasirinkimai">${eile[k].map(i => `<button class="pas" data-v="ats" data-i="${i}">${KL[k].a[i]}</button>`).join('')}</div>`;
+const pabaiga = '<div class="ats" id="ats" role="status" aria-live="polite"></div><button class="mygtukas" id="tol" data-v="toliau" aria-describedby="ats" hidden>Toliau</button>';
+const baitas = '<img class="baitas" src="media/baitas.webp" alt="Baitas" width="151" height="176">';
+const zr = t => `<p class="ziuronai"><span aria-hidden="true">🔍</span> ${t}</p>`;
+
+function pradzia() {
+  rodyk(`<h1 tabindex="-1">Šiandien jus moko vaikas</h1>
+  <ul class="punktai"><li>9 klausimai, apie 5 minutes.</li><li>Atsakote jūs. Nežinote? Klauskite vaiko.</li></ul>
+  <div><p class="etikete">Vaikas pradeda garsiai:</p><p class="burbulas">Sveiki, aš Infogynėjas. Šiandien mokysiu jus.</p></div>
+  <button class="mygtukas" data-v="pradeti">Pradėti</button>
+  <p class="smulkus">Vardo ir el. pašto neklausiame.</p>`, 'pradzia');
+}
+function pradeti() { eile = sekos(); nr = teisingi = 0; praleista = []; klausimas(); }
+
+const H1K = 'Kokį klausimą Info\u00a0Gynėjas užduoda sau, prieš ką nors parodydamas internete?';
+function klausimas() {
+  const k = KL[nr];
+  if (k.tipas === 'svarbus') return rodyk(`<div class="kortele"><p class="etikete">Šį atsakymą žino vaikas</p>${baitas}<h2 tabindex="-1">${H1K}</h2>${zr('Vaikui: pasidaryk žiūronus iš rankų ir pasakyk garsiai!')}
+    <button class="mygtukas" data-v="pasake">Vaikas pasakė</button><button class="mygtukas tylus" data-v="neprisimena">Neprisimena</button></div>`, '', nr + 1);
+  if (k.tipas === 'pokalbis') {
+    zn = 0; znGerai = true;
+    rodyk(`<p class="etikete">Dabar jūsų eilė</p><h2 tabindex="-1" class="ilgas">Vaikui žaidime rašo nepažįstamas. Kiekvieną kartą garsiai paklauskite: <span class="yra2">„Ar tai padės mane surasti?“</span></h2>
+    ${telefonas(pokalbis('Drakonas77', '', 'srautas'))}
+    <div class="pasirinkimai du"><button class="pas" data-v="taipne" data-i="1">TAIP<small>slapta</small></button><button class="pas" data-v="taipne" data-i="0">NE<small>vieša</small></button></div>${pabaiga}`, '', nr + 1);
+    $('.srautas').setAttribute('aria-live', 'polite');
+    return zinute();
+  }
+  rodyk(`${k.etikete ? `<p class="etikete">${k.etikete}</p>` : ''}${k.virs ? `<p>${k.virs}</p>` : ''}<h2 tabindex="-1">${k.h}</h2>${k.vaizdas}${atsakymai(nr)}${pabaiga}`, '', nr + 1);
+}
+function antras(prisimine) {                                          // 1 klausimo antras žingsnis: tik dabar atsiranda variantai
+  rodyk(`<div class="kortele"><p class="etikete">Šį atsakymą žino vaikas</p><div class="salia"><p>${H1K}</p>${baitas}</div>
+  <h2 tabindex="-1">${prisimine ? 'Kurį klausimą pasakė vaikas?' : 'Perskaitykite vaikui visus tris. Kuris teisingas?'}</h2>${atsakymai(0)}${pabaiga}</div>`, '', 1);
+}
+function zinute() {
+  const s = $('.srautas'); s.querySelectorAll('.zinute').forEach(e => e.classList.add('sena'));
+  s.insertAdjacentHTML('beforeend', `<p class="zinute nauja">${KL[nr].z[zn][0]}</p>`);
+  app.querySelectorAll('.pas').forEach(b => { b.disabled = false; b.classList.remove('gerai', 'rinktas'); });
+  $('#ats').innerHTML = ''; $('#tol').hidden = true; nuo = performance.now();
+}
+function paaiskink(gerai, tekstas, k) {
+  app.classList.add('parodyta');
+  $('#ats').innerHTML = `<strong>${gerai ? 'Teisingai.' : 'Ne visai.'}</strong>${tekstas}${k && k.vaikas ? `<p class="vaikas">Vaikas to mokėsi ${k.p}-oje pamokoje:<b>${k.vaikas}</b></p>` : ''}`;
+  const t = $('#tol'); t.hidden = false; nuo = performance.now();
+  t.focus({ preventScroll: true });
+  const r = t.getBoundingClientRect().bottom + 20 - innerHeight; if (r > 0) scrollBy({ top: r, behavior: ramiai.matches ? 'auto' : 'smooth' });
+}
+function pazymek(b, teisingas) {
+  app.querySelectorAll('.pas').forEach(x => { x.disabled = true; if (+x.dataset.i === teisingas) x.classList.add('gerai'); });
+  b.classList.add('rinktas'); return +b.dataset.i === teisingas;
+}
+const uzskaityk = gerai => gerai ? teisingi++ : praleista.push(KL[nr]);
+
+const veiksmai = {
+  pradeti, pasake: () => antras(true), neprisimena: () => antras(false),
+  ats(b) { const k = KL[nr], g = pazymek(b, 0); uzskaityk(g); paaiskink(g, k.kodel, k); },
+  taipne(b) {
+    const z = KL[nr].z, g = pazymek(b, z[zn][1]); if (!g) znGerai = false;
+    if (zn === z.length - 1) uzskaityk(znGerai);
+    paaiskink(g, z[zn][2]);
+  },
+  toliau() {
+    if (KL[nr].z && zn < KL[nr].z.length - 1) { zn++; return zinute(); }
+    ++nr < KL.length ? klausimas() : prisimink();
+  },
+  tikrinu() {
+    $('#atsakymas').innerHTML = '<p class="didysis nauja" tabindex="-1">„Ar tai padės mane surasti?“</p><p>Užduokite jį ir sau, prieš įkeldami vaiko nuotrauką.</p>';
+    $('[data-v=tikrinu]').remove(); $('[data-v=rezultatas]').hidden = false; nuo = performance.now();
+    $('.didysis').focus({ preventScroll: true });
+  },
+  rezultatas
+};
+function prisimink() {
+  rodyk(`<div class="kortele">${baitas}<h2 tabindex="-1">Dar kartą, be užuominų</h2>${zr('Vaikui: pasidaryk žiūronus. Koks buvo pats pirmas klausimas?')}
+  <div id="atsakymas" style="display:grid;gap:14px"></div>
+  <button class="mygtukas" data-v="tikrinu">Pasitikrinti</button><button class="mygtukas" data-v="rezultatas" hidden>Rezultatas</button></div>`, 'ramu');
+  new Image().src = 'media/lekta.webp';
+}
+function rezultatas() {
+  const visi = teisingi === KL.length;
+  rodyk(`<p class="balas" tabindex="-1">${teisingi} iš ${KL.length}</p>
+  <p>${visi ? 'Viskas teisingai. Jus mokė geras mokytojas.' : 'Paprašykite vaiko paaiškinti dar kartą:'}</p>
+  ${visi ? '' : `<ul class="temos">${praleista.map(k => `<li><span>${k.tema}</span> <b>${k.p} pamoka</b></li>`).join('')}</ul>`}
+  <div class="lekta"><img src="media/lekta.webp" alt="" width="160" height="190"><span>Mokytoja Lekta dėkoja, kad mokėtės kartu.</span></div>
+  <div class="lipdukas"><b>⭐⭐ Antras lipdukas</b>Kitoje pamokoje mentorius paklaus vaiko: „Kas laukė testo pabaigoje?“ Atsakymas: mokytoja Lekta.</div>
+  <button class="mygtukas tylus" data-v="pradeti">Bandyti dar kartą</button>`, 'rez');
+  window.bt && window.bt('value', { kas: 'baigta' });
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-v]');
+  if (!b || b.disabled || performance.now() - nuo < 350) return;       // dvigubas bakstelėjimas neperšoka ekrano
+  veiksmai[b.dataset.v](b);
+});
+pradzia();
+</script>
+</body>
+</html>
