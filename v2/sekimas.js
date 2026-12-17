@@ -61,10 +61,12 @@
   }, true);
 
   /* Tėvų testo mygtukas viršuje: kiek kartų paspaustas. */
-  var testas = document.getElementById('tevu-testas');
-  if (testas) testas.addEventListener('click', function () {
-    if (window.bt) window.bt('value', { mygtukas: 'tevu-testas' });
-    if (veikia) window.clarity('event', 'tevu_testas_mygtukas');
+  ['tevu-testas', 'tevu-testas-2', 'meniu-tevams', 'mes-vertinam'].forEach(function (id) {
+    var testas = document.getElementById(id);
+    if (testas) testas.addEventListener('click', function () {
+      if (window.bt) window.bt('value', { mygtukas: id });
+      if (veikia) window.clarity('event', id === 'tevu-testas' ? 'tevu_testas_mygtukas' : id.replace(/-/g, '_'));
+    });
   });
 
   var keisti = document.getElementById('keisti-sutikima');

@@ -2,6 +2,12 @@
    Vaikų įvertinimai: ateina gyvai iš ivertinimai.js, kuris kviečia
      igZvaigzdes("klaido-misija", 4.6, 23)
    (žaidimo id, vidurkis iš 5, kiek porų įvertino). Be duomenų kortelėje lieka „Įvertinimų dar nėra“. */
+/* „Tėvams“ ir „Testas tėveliams“ geltoni ir juda dvi savaites: 2026-12-17 iki 2026-12-30 imtinai. Paskui nustoja patys. */
+(function () {
+  var d = Date.now();
+  if (d >= Date.parse('2026-12-17T00:00:00+02:00') && d < Date.parse('2026-12-31T00:00:00+02:00')) document.documentElement.classList.add('tevu-savaites');
+})();
+
 window.igZvaigzdes = function (id, vidurkis, kiek) {
   var vieta = document.querySelector('.zvaigzdes[data-zaidimas="' + id + '"]');
   if (!vieta || !(kiek > 0) || !(vidurkis >= 0 && vidurkis <= 5)) return false;
