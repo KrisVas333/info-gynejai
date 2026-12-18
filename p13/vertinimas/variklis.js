@@ -535,6 +535,7 @@ function meniu() {
       <div class="nst"><b>Baigiam</b><input id="bgl" placeholder="14:14" maxlength="5" aria-label="Kada baigiam, valandos ir minutės" value="${esc(bg)}"><button class="pr" id="bgok">Nustatyti laiką</button><span></span><button id="ats">Šios poros atsakymai</button></div>
       <h3>Kurias pamokas vertina šis kompiuteris?</h3><div class="nst">${mg('data-v="v"', 'Visas', yra(A))}${mg('data-v="1"', '1–6', yra(b1))}${mg('data-v="2"', '7–11', yra(b2))}<span></span>${A.map(n => mg(`data-p="${n}"`, n, p.has(n))).join('')}</div>
       <h3>Kuri pamoka pirma? Kitos eina ${K.maisyti ? 'atsitiktine tvarka' : 'iš eilės'}.</h3><div class="nst">${mg('data-u="0"', K.maisyti ? 'Atsitiktinė' : 'Nuo pirmos', !nuo)}${[...p].sort((a, b) => a - b).map(n => mg(`data-u="${n}"`, n, nuo === n)).join('')}<span></span><button class="pr" id="taik" ${p.size ? '' : 'disabled'}>Pradėti iš naujo</button></div>
+      <h3>Žaidimų pavyzdžiai (60 s)</h3><div class="mn zd">${VISOS.filter(n => P(n).zaidimas && S.eil.includes(n)).map(n => `<button data-zd="${n}"><b>${n}</b> ${esc(P(n).zaidimas.pavadinimas)}</button>`).join('')}</div>
       <h3>Eiti į žingsnį (atsakymai lieka)</h3><div class="nst">${mg('data-g="0"', 'Pradžia', gr === 0)}${S.eil.map(n => mg(`data-g="${n}"`, n, gr === n)).join('')}${mg('data-g="99"', 'Žinutė', gr === 99)}<button id="prt" ${S.fin && nr && !baigta ? '' : 'disabled'}>Pertrauka</button></div>
       <div class="mn">${Z.map((z, i) => z.n === gr ? `<button data-i="${i}">${z.vardas}</button>` : '').join('')}</div>`);
     const ant = (q, f) => $('#lang').querySelectorAll(q).forEach(b => b.onclick = () => f(b.dataset));
@@ -542,6 +543,10 @@ function meniu() {
     ant('[data-p]', d => { const n = +d.p; p.has(n) ? p.delete(n) : p.add(n); pie(); });
     ant('[data-u]', d => { nuo = +d.u; pie(); });
     ant('[data-g]', d => { gr = +d.g; pie(); });
+    ant('[data-zd]', d => {                                                                            // tiesiai į žaidimą, net jei lėtai porai jis būtų praleistas
+      const n = +d.zd; uzdaryk(); if (!S.fin) { S.prad = laik(); [S.fin, S.kur] = pabaigosLaikas(); }
+      if (S.ver[n] === 'greita') S.ver[n] = 'trumpa'; rodyk(zingsniai().findIndex(z => z.n === n && z.vardas === 'Žaidimas'));
+    });
     ant('[data-i]', d => { uzdaryk(); if (!S.fin) { S.prad = laik(); [S.fin, S.kur] = pabaigosLaikas(); } rodyk(+d.i); });
     $('#prt').onclick = pertrauka; $('#ats').onclick = mentorius; $('#bgl').oninput = e => { bg = e.target.value; };
     $('#bgok').onclick = () => { N.baigiam = galVal(bg); bg = N.baigiam; if (S.fin) { [S.fin, S.kur] = pabaigosLaikas(); saugok(); } pie(); };

@@ -220,6 +220,7 @@ main>.apacia#vg{min-height:11rem}
 .lang .d:has(.mn){width:176rem;padding:2rem 4rem;font-size:2.8rem;line-height:1.2}
 .lang .d:has(.mn) h2{font-size:4.2rem;margin:0 0 .8rem}.lang .d:has(.mn) h3{font-size:2.9rem;margin:1.2rem 0 .7rem}
 .lang .d:has(.mn) .past{margin:.8rem 0}.lang .d:has(.mn) .nst{gap:.8rem;margin-bottom:.6rem}.lang .d:has(.mn) .nst button{padding:.8rem 1.7rem}
+.lang .mn.zd{grid-template-columns:repeat(4,1fr)}
 .lang .d:has(.mn) .mn{gap:.8rem;margin-bottom:1.2rem}.lang .d:has(.mn) .mn button{padding:.8rem 1.4rem;font-size:2.6rem}
 
 .pora{display:flex;gap:3rem;font-size:24rem;line-height:1.1;margin:3rem 0 2rem}
