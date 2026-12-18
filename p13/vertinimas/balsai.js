@@ -207,5 +207,7 @@ window.BALSAI = {
 "kelio ženklai": "b212",
 "Pertrauka! Atsistojam!": "b213",
 "Žiūrim į didelį ekraną!": "b214",
-"Tęsiam": "b215"
+"Tęsiam": "b215",
+"Mums labiausiai patiko": "b216",
+"Galit rinktis ne vieną!": "b217"
 };

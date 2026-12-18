@@ -101,6 +101,8 @@ h1{margin:0;font-size:7rem;font-weight:900;line-height:1.08}
 
 /* žinutė */
 .zin{background:#fff;color:#1b1440;border-radius:4rem;padding:3.4rem 5rem;width:156rem;font-size:6rem;font-weight:900;line-height:1.22;box-shadow:0 1.4rem 0 #0004;display:flex;align-items:center;gap:3rem;text-align:left}
+.zin.ilga{font-size:4.6rem}.zin.ilga2{font-size:3.7rem}
+.neviena{font-size:4rem;font-weight:800;color:#FFD447}.eil:has(.neviena)+.megst .mg{height:calc((60rem - (var(--ei) - 1)*1.4rem)/var(--ei))}
 .zin p{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
 .zin .sava{color:#0B3FA8}
 input{font:inherit;font-size:4.6rem;width:100rem;height:10rem;border-radius:2.4rem;border:.6rem solid #fff;padding:0 2.6rem;background:#fff;color:#1b1440;-webkit-user-select:text;user-select:text}

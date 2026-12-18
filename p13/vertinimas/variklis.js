@@ -24,6 +24,7 @@ const T = {                                   // bendros eilutės; g — media/b
   visos:    { t: 'Prisiminėte visas pamokas!' },
   visa:     { t: 'Dabar – apie visą Info gynybą.' },
   kasPatiko:{ t: 'Kas jums labiausiai patiko?' },
+  neViena:  { t: 'Galit rinktis ne vieną!' },
   pNie:     { t: 'niekas', e: '🤷' },
   kodel:    { t: 'Kodėl?' },
   rJuok:    { t: 'juokinga', e: '😂', s: 'nes buvo juokinga' },
@@ -467,14 +468,20 @@ function visa() {
   patsToliau(['visos', 'visa'], 3200);
 }
 const Zn = c => D[c].zinute || (D[c].zinute = { kas: 'pNie', kodel: '', nor: '', sava: '' });
-const kas = c => () => {                       // siūlom tik tai, ką pora įvertino
-  const mat = (n, ko) => { const x = D[c].p[n]; return x && (ko === 'pamoka' ? x.pz : x.zz); }; let sel = null;
+const kas = c => () => {                       // siūlom tik tai, ką pora įvertino; rinktis galima kelis (Gabrielius 2026-12-18), z.kas – „zai:4,pam:7“
+  const mat = (n, ko) => { const x = D[c].p[n]; return x && (ko === 'pamoka' ? x.pz : x.zz); };
   const r = [...N.pamokos.flatMap(n => [...(mat(n, 'pamoka') ? ['pam:' + n] : []), ...(mat(n, 'zaidimas') ? ['zai:' + n] : [])]), 'pNie'];
-  const st = r.length <= 4 ? r.length : r.length <= 12 ? 4 : 5, ei = Math.ceil(r.length / st);
-  M.innerHTML = eil('kasPatiko') + `<div class="megst" style="--st:${st};--ei:${ei}">${r.map(k => { const e = E(k); return `<button class="mg" data-k="${k}" data-e="${k}" aria-pressed="false">${e.p ? `<img src="${e.p}" alt="">` : `<span class="e">${e.e}</span>`}${k.startsWith('zai') ? '<span class="zb">🎮</span>' : ''}<span class="z${st > 4 && e.t.length > 16 ? ' il' : ''}">${esc(e.t)}</span></button>`; }).join('')}</div><div class="apacia">${mToliau(true)}</div>`;
-  M.querySelectorAll('.mg').forEach(b => b.onclick = () => { sel = b.dataset.k; cakt(); M.querySelectorAll('.mg').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ok').disabled = false; sakyk(sel); });
-  $('#ok').onclick = () => { Zn(c).kas = sel; Zn(c).kodel = ''; gale(c, 1); };
-  sakyk('kasPatiko');
+  const st = r.length <= 4 ? r.length : r.length <= 12 ? 4 : 5, ei = Math.ceil(r.length / st), sel = new Set(D[c].zinute ? D[c].zinute.kas.split(',').filter(k => r.includes(k)) : []);
+  M.innerHTML = eil('kasPatiko') + eil('neViena', 'div', 'neviena') + `<div class="megst" style="--st:${st};--ei:${ei}">${r.map(k => { const e = E(k); return `<button class="mg" data-k="${k}" data-e="${k}" aria-pressed="false">${e.p ? `<img src="${e.p}" alt="">` : `<span class="e">${e.e}</span>`}${k.startsWith('zai') ? '<span class="zb">🎮</span>' : ''}<span class="z${st > 4 && e.t.length > 16 ? ' il' : ''}">${esc(e.t)}</span></button>`; }).join('')}</div><div class="apacia">${mToliau(true)}</div>`;
+  const zym = () => { M.querySelectorAll('.mg').forEach(x => x.setAttribute('aria-pressed', sel.has(x.dataset.k))); $('#ok').disabled = !sel.size; };
+  M.querySelectorAll('.mg').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, yra = sel.has(k); cakt();
+    if (yra) sel.delete(k); else { if (k === 'pNie') sel.clear(); else sel.delete('pNie'); sel.add(k); }          // „niekas“ ir kiti kartu nesiderina
+    if (sel.size) Zn(c).kas = r.filter(x => sel.has(x)).join(','); else D[c].zinute = null; saugok(); zym();          // išsaugom iškart: baigsis laikas – pasirinkimas liks
+    if (yra) tylos(); else sakyk(k);
+  });
+  $('#ok').onclick = () => { Zn(c).kodel = ''; gale(c, 1); };
+  zym(); sakyk('kasPatiko', 'neViena');
 };
 const gale = (c, y) => { if ((S.finL[c] || 3) === y) siuskZinute(c); toliau(); };   // paskutinis šio vaiko žingsnis
 function rinktis(c, kl, kortos, gauk) {
@@ -485,15 +492,18 @@ function rinktis(c, kl, kortos, gauk) {
 }
 const kodel = c => () => rinktis(c, 'kodel', Zn(c).kas === 'pNie' ? ['rSun', 'rNuo', 'rNes'] : ['rJuok', 'rDaug', 'rIsm', 'rDra'], k => { Zn(c).kodel = k; });
 const nor = c => () => rinktis(c, 'noreciau', ['nZai', 'nKla', 'nVid', 'nJud', 'nDra'], k => { Zn(c).nor = k; });
+const vienodi = k => { const L = P(k.slice(4)); return !!L.zaidimas && L.zaidimas.pavadinimas === L.pavadinimas; };                 // pamoka ir jos žaidimas tuo pačiu vardu (7, 9, 11)
+const beKartojimo = m => m.filter(k => !(k.startsWith('zai') && vienodi(k) && m.includes('pam:' + k.slice(4))));
 function sakinys(z) {
-  const a = z.kas === 'pNie' ? 'Mums niekas nepatiko' : `Mums labiausiai patiko ${z.kas.startsWith('zai') ? 'žaidimas' : 'pamoka'} „${E(z.kas).t}“`;
+  const m = z.kas.split(','), v = m.length < 2 ? [] : beKartojimo(m).map(k => { const t = `„${E(k).t}“`; return !vienodi(k) ? t : k.startsWith('pam') && m.includes('zai:' + k.slice(4)) ? t + ' (pamoka ir žaidimas)' : (k.startsWith('zai') ? 'žaidimas ' : 'pamoka ') + t; });
+  const a = z.kas === 'pNie' ? 'Mums niekas nepatiko' : v.length ? `Mums labiausiai patiko ${v.slice(0, -1).join(', ')}${v.length > 1 ? ' ir ' : ''}${v[v.length - 1]}` : `Mums labiausiai patiko ${z.kas.startsWith('zai') ? 'žaidimas' : 'pamoka'} „${E(z.kas).t}“`;
   return a + (z.kodel ? `, ${T[z.kodel].s}.` : '.') + (z.nor ? ` Norim daugiau ${T[z.nor].t}.` : '');
 }
 const zinute = c => () => {
-  const z = Zn(c), be = false;
-  M.innerHTML = eil('zinute') + `<div class="zin"><p>${esc(sakinys(z))}</p><button class="spk ${be ? 'be' : ''}" id="kl" aria-label="Klausyk žinutės" title="${be ? 'Įrašo dar nėra' : 'Klausyk'}">🔊</button></div>
+  const z = Zn(c), be = false, sk = sakinys(z), keli = z.kas.split(',');
+  M.innerHTML = eil('zinute') + `<div class="zin${sk.length > 260 ? ' ilga2' : sk.length > 150 ? ' ilga' : ''}"><p>${esc(sk)}</p><button class="spk ${be ? 'be' : ''}" id="kl" aria-label="Klausyk žinutės" title="${be ? 'Įrašo dar nėra' : 'Klausyk'}">🔊</button></div>
     <div class="apacia">${mygt('kei', 'keisti', '↺ ', '', 'pilkas')}${mygt('ok', 'tinka', '✔ ')}</div>`;
-  const skaityk = () => sakyk(...(z.kas === 'pNie' ? ['=Mums niekas nepatiko'] : ['=Mums labiausiai patiko ' + (z.kas.startsWith('zai') ? 'žaidimas' : 'pamoka'), z.kas]), ...(z.kodel ? ['=' + T[z.kodel].s] : []), ...(z.nor ? ['=Norim daugiau', z.nor] : []));
+  const skaityk = () => sakyk(...(z.kas === 'pNie' ? ['=Mums niekas nepatiko'] : keli.length > 1 ? ['=Mums labiausiai patiko', ...beKartojimo(keli)] : ['=Mums labiausiai patiko ' + (z.kas.startsWith('zai') ? 'žaidimas' : 'pamoka'), z.kas]), ...(z.kodel ? ['=' + T[z.kodel].s] : []), ...(z.nor ? ['=Norim daugiau', z.nor] : []));
   $('#kl').onclick = skaityk; $('#ok').onclick = () => toliau(); $('#kei').onclick = () => toliau(-3);
   sakyk('zinute').then(v => v && skaityk());
 };
