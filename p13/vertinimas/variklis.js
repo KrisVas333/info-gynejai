@@ -106,7 +106,7 @@ const tempas = () => TP.tempas(S.faktas, S.laukta), vaiku = () => 1, liko = () =
 const arZ = n => !!P(n).zaidimas && S.ver[n] !== 'greita';
 function parinkLaida(n) {
   const i = S.eil.indexOf(n);
-  S.ver[n] = TP.laida({ T: liko(), liko: S.eil.slice(i).map(x => !!P(x).zaidimas), v: vaiku(), k: tempas(), pertrauka: !S.pertBuvo && S.prad < pertKada() && laik() < pertKada(), po: i ? S.ver[S.eil[i - 1]] : '' });
+  S.ver[n] = TP.laida({ T: liko(), liko: S.eil.slice(i).map(x => { const z = P(x).zaidimas; return z ? (z.priminimas ? z.priminimas.sek || 8 : true) : false; }), v: vaiku(), k: tempas(), pertrauka: !S.pertBuvo && S.prad < pertKada() && laik() < pertKada(), po: i ? S.ver[S.eil[i - 1]] : '' });
 }
 
 /* ═══ Eilutės: pamokos T → bendras T; „pam:5“ ir „zai:5“ — pavadinimai ═══ */
@@ -371,8 +371,56 @@ function rodykPertrauka() {
 }
 setInterval(() => { if (S.fin && nr > 0 && !baigta && !S.pertBuvo && Z[nr].vardas !== 'Pabaiga' && S.prad < pertKada() && laik() >= pertKada() && laik() < pertKada() + 120000) pertrauka(); }, Math.max(60, 250 / G));
 
+/* ─── priminimas prieš žaidimą (Gabrielius 2026-12-18): pirštas spaudžia 1 – Mistė pašoka žemai, spaudžia 2 – aukščiau; du kartus. Pirštas, sprite'ai ir šuolio fizika – iš tools/mr-intro/tutorial.block.html ir miste-runner.html ─── */
+function rodykPriminima(raktas, sek) {
+  const D = document.createElement('div'); D.id = 'prim'; D.innerHTML = eil(raktas) + '<canvas></canvas>'; B.append(D);
+  const cv = D.querySelector('canvas'), cx = cv.getContext('2d'), t0 = laik();
+  const GY = 282, ST = 32, GR = 1260, MX = 160, MH = 32, RX = 118, ly = k => GY - (k + 1) * ST;            // kaip žaidime
+  const KUN = ['...####...', '..######..', '..##.###..', '..######..', '...####...', '....##....', '..######..', '.########.', '#..####..#', '#..####..#', '...####...'];
+  const SPR = { b1: KUN.concat(['..###.##..', '..##...##.', '.##.....#.', '.#.......#', '##........']), b2: KUN.concat(['..##.###..', '.##...##..', '.#.....##.', '#.......#.', '........##']), s: KUN.concat(['..##..##..', '.##....##.', '.##....##.', '..........', '..........']) };
+  const RANKA = ['.....##........', '....#nn#.......', '....#oo#.......', '....#oo#.......', '....#oo#.......', '....#oo####....', '....#oo#oo###..', '.##.#oo#oo#oo#.', '#oo##oo#oo#oo##', '#ooo#oooooooo#.', '.#ooooooooooo#.', '.#ooooooooooo#.', '..#ooooooooo#..', '..#ooooooooo#..', '...#########...', '...#sssssss#...', '...#sssssss#...', '...#########...'];
+  const INK = '#535353', MUT = '#8f8f8f', GUI = '#c9c9c9', BG = '#f7f7f7', ZAL = '#3e9b4f', ZAL2 = '#2a6e37', GELT = '#FFC53D';
+  const SP = [[1.05, 1], [2.65, 2], [4.45, 1], [6.05, 2]];                                                       // [kada spaudžia, kurį klavišą] (8 s laiko juostoje)
+  const PR = [[0, 1, 1.7], [.2, 1, 1.7], [.65, 1, .2], [.95, 1, .2], [1.05, 1, -.1], [1.45, 1, -.1], [1.7, 1, .2], [2.1, 1, .2], [2.5, 2, .2], [2.65, 2, -.1], [3.05, 2, -.1], [3.3, 2, .2], [3.9, 2, .2], [4.3, 1, .2], [4.45, 1, -.1], [4.85, 1, -.1], [5.1, 1, .2], [5.6, 1, .2], [5.95, 2, .2], [6.05, 2, -.1], [6.45, 2, -.1], [6.7, 2, .2], [7.2, 2, .2], [7.7, 2, 1.7], [9, 2, 1.7]];   // piršto [laikas, klavišas, aukštis]: spaudžia ir palaiko ~.4 s
+  const sm = x => x * x * (3 - 2 * x), v0 = k => Math.sqrt(2 * GR * k * ST);
+  const fingeris = t => { let i = 1; while (i < PR.length - 1 && PR[i][0] < t) i++; const a = PR[i - 1], b = PR[i], u = sm(Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0] || 1)))); return { k: a[1] + (b[1] - a[1]) * u, o: a[2] + (b[2] - a[2]) * u }; };
+  const piesk = () => {
+    const DPR = devicePixelRatio || 1, W = innerWidth, H = innerHeight; if (cv.width !== Math.round(W * DPR) || cv.height !== Math.round(H * DPR)) { cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
+    const t = (typeof window.__primT === 'number' ? window.__primT : (laik() - t0) / 1000) * 8 / sek;            // __primT – tik bandymams (kadras sustabdomas)
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.imageSmoothingEnabled = false; cx.fillStyle = BG; cx.fillRect(0, 0, W, H);
+    const y0 = ly(5) - 8, y1 = GY + 16, x0 = RX - 60, x1 = MX + 300, hpx = .53 * H, k = Math.min(hpx / (y1 - y0), W * .94 / (x1 - x0));
+    const ox = Math.round(W / 2 - (x0 + x1) / 2 * k), oy = Math.round(.15 * H + (hpx - (y1 - y0) * k) / 2 - y0 * k), X = x => Math.round(ox + x * k), Y = y => Math.round(oy + y * k), lw = Math.max(2, Math.round(k * 2));
+    let sok = null; for (const [pt, kk] of SP) if (t >= pt + .05) sok = { k: kk, d: t - pt - .05, pt };             // paskutinis šuolis
+    let kojos = GY, lent = 0, ap = null;
+    if (sok) { const h = v0(sok.k) * sok.d - .5 * GR * sok.d * sok.d, tap = v0(sok.k) / GR; if (h > 0) kojos = GY - h; if (sok.d >= tap && sok.d < tap + 1.1) ap = { k: sok.k, a: sok.d - tap }; }
+    for (let j = 1; j <= 5; j++) {                                                                               // pagalbinės linijos
+      const y = Y(ly(j) + 1), on = ap && ap.k === j;
+      if (on) { cx.fillStyle = ZAL; cx.fillRect(X(RX + 2), y - lw, X(x1) - X(RX + 2), lw * 2); }
+      else { cx.fillStyle = GUI; const d = Math.max(2, Math.round(k * 2)); for (let x = X(RX + 2); x < X(x1); x += d * 3) cx.fillRect(x, y - lw / 2, d, lw); }
+    }
+    cx.fillStyle = MUT; cx.fillRect(X(RX), Y(ly(5) - 6), lw, Y(GY) - Y(ly(5) - 6));
+    const ns = Math.round(Math.min(28 * k / 2, (Y(ly(1)) - Y(ly(2))) * .8));
+    for (let j = 1; j <= 5; j++) { const on = ap && ap.k === j, p = on ? 1 + .35 * Math.max(0, 1 - ap.a / .5) : 1, yy = Y(ly(j)); cx.fillStyle = MUT; cx.fillRect(X(RX - 6), yy, X(RX + 2) - X(RX - 6), lw);
+      cx.font = '900 ' + Math.round(ns * p) + 'px Consolas,"Courier New",monospace'; cx.textAlign = 'right'; cx.textBaseline = 'middle'; cx.fillStyle = on ? ZAL : INK; cx.fillText(j, X(RX - 12), yy + lw / 2); }
+    cx.fillStyle = INK; cx.fillRect(0, Y(GY), W, lw); cx.fillStyle = MUT;                                      // žemė su bėgančiais akmenukais
+    for (let i = 0; i < 26; i++) { const x = (((i * 97 + 31) % 440 - t * 160) % 440 + 440) % 440; cx.fillRect(X(x0 + x), Y(GY + 6 + i % 9), Math.round((2 + i % 5) * k), lw); }
+    const sp = !sok || kojos >= GY ? ((Math.floor(t * 8) % 2) ? SPR.b2 : SPR.b1) : SPR.s;                         // Mistė
+    cx.fillStyle = INK; sp.forEach((r, ri) => { for (let c = 0; c < r.length; c++) if (r[c] === '#') { const x = X(MX + c * 2), y = Y(kojos - MH + ri * 2); cx.fillRect(x, y, X(MX + c * 2 + 2) - x, Y(kojos - MH + ri * 2 + 2) - y); } });
+    const bh = Math.round(.2 * H), bw = Math.min(bh, Math.round(.15 * W)), gap = Math.round(.028 * W), x00 = Math.round(W / 2 - (5 * bw + 4 * gap) / 2), by = Math.round(.71 * H);   // klavišai 1–5
+    for (let j = 1; j <= 5; j++) {
+      const pa = SP.find(([pt, kk]) => kk === j && t >= pt && t < pt + .8), nu = pa && t < pa[0] + .4, bd = Math.max(3, Math.round(bw * .045)), dp = Math.max(4, Math.round(bw * .07)), dy = nu ? dp - bd : 0, x = x00 + (j - 1) * (bw + gap), y = by;
+      cx.fillStyle = pa ? ZAL2 : MUT; cx.fillRect(x, y + dy, bw, bw - dy); cx.fillStyle = pa ? GELT : BG; cx.fillRect(x + bd, y + dy + bd, bw - 2 * bd, bw - dy - bd - (nu ? bd : dp));
+      cx.font = '900 ' + Math.round(bw * .5) + 'px Consolas,"Courier New",monospace'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = INK; cx.fillText(j, x + bw / 2, y + dy + (bw - dp) / 2 + bd / 2);
+    }
+    const f = fingeris(t), u = Math.max(2, Math.round(bw / 18)), tx = x00 + (f.k - 1) * (bw + gap) + bw / 2, ty = by + bw * .88 + f.o * bw, ox2 = Math.round(tx - 5.5 * u), oy2 = Math.round(ty), col = { '#': INK, o: '#dcdcdc', s: MUT, n: BG };
+    if (f.o < 1.5) RANKA.forEach((r, ri) => { for (let c = 0; c < r.length; c++) { const q = col[r[c]]; if (q) { cx.fillStyle = q; cx.fillRect(ox2 + c * u, oy2 + ri * u, u, u); } } });
+  };
+  piesk(); const iv = setInterval(piesk, 20);
+  return () => { clearInterval(iv); D.remove(); };
+}
+
 /* ─── žaidimas ─── */
-let frPr = 0;                                 // kada pradėtas dabartinis žaidimas
+let frPr = 0;                                // kada pradėtas dabartinis žaidimas
 let fr = null, frN = 0, frOk = false, frLaukia = null, frZaid = null;
 function ruoskZaidima(n) { if (frN === n) return; ismeskZaidima(); frN = n; fr = document.createElement('iframe'); fr.title = P(n).zaidimas.pavadinimas; fr.allow = 'autoplay'; fr.src = P(n).zaidimas.failas; $('#zaid').append(fr); }
 function ismeskZaidima() { $('#zaid').classList.remove('matosi'); if (fr) fr.remove(); fr = null; frN = 0; frOk = false; frLaukia = frZaid = null; }
@@ -383,7 +431,8 @@ addEventListener('message', e => {
   if (e.data === 'meniu') meniu();
 });
 const zaisk = () => () => {
-  const L = P(LN).zaidimas, SK = 60, ln = LN, g = gyvas(), t00 = performance.now(); let t0 = 0, iv = 0, tt = 0, bg = false, kt = false; frPr = 0;
+  const L = P(LN).zaidimas, SK = 60, ln = LN, g = gyvas(), t00 = performance.now(); let t0 = 0, iv = 0, tt = 0, bg = false, kt = false, ats = 0, pt = 0, nuimkPr = null; frPr = 0;
+  const pr = L.priminimas && L.kvietimas ? L.priminimas : null; let priOk = !pr;       // priminimas (pirštas spaudžia 1, 2) rodomas prieš 60 s; kol rodomas, laikas nebėga
   $('#eiga').innerHTML = '';
   M.innerHTML = `<div class="zjuosta"><span id="kz" class="eil"><span>${esc(L.pavadinimas)}</span></span><div class="laikas"><i></i></div><span class="sek" id="sk" role="timer" aria-label="Liko sekundžių">${SK}</span>${L.kvietimas ? spk(L.kvietimas) : ''}</div>`;
   const nuimk = () => document.querySelectorAll('.toast').forEach(x => x.remove());
@@ -400,11 +449,16 @@ const zaisk = () => () => {
       if (l <= 0) gana();
     }, 200 / G);
   };
-  frLaukia = () => { $('#zaid').classList.add('matosi'); fr.contentWindow.postMessage('zaisti', '*'); fr.focus(); if (L.kvietimas) sakyk(L.kvietimas); };
-  if (G > 1) po(() => g() && frZaid(), 1500); else if (frOk) frLaukia();
-  const ats = G > 1 ? 0 : setTimeout(() => { if (!t0) { (window.__beAtsako = window.__beAtsako || []).push(ln); $('#zaid').classList.add('matosi'); if (frZaid) frZaid(); } }, 15000);   // jei žaidimas neatsilieptų, laikas vis tiek eina ir pora neįstringa
-  const fok = () => setTimeout(() => { if (g() && fr && $('#lang').hidden) fr.focus(); }, 0); document.addEventListener('click', fok); addEventListener('focus', fok);   // po spustelėjimo juostoje klavišai vėl eina į žaidimą
-  valyk = () => { document.removeEventListener('click', fok); removeEventListener('focus', fok); clearInterval(iv); clearTimeout(tt); clearTimeout(ats); nuimk(); $('#zaid').style.pointerEvents = ''; ismeskZaidima(); };
+  const nuimPr = () => { if (nuimkPr) nuimkPr(); nuimkPr = null; };
+  const startas = () => {                                         // priminimas baigėsi (arba jo nėra) – žaidimo nuo čia laukiam kaip anksčiau
+    priOk = true;
+    frLaukia = () => { nuimPr(); $('#zaid').classList.add('matosi'); fr.contentWindow.postMessage('zaisti', '*'); fr.focus(); if (L.kvietimas && !pr) sakyk(L.kvietimas); };
+    if (G > 1) po(() => g() && (nuimPr(), frZaid()), 1500); else if (frOk) frLaukia();
+    ats = G > 1 ? 0 : setTimeout(() => { if (!t0) { (window.__beAtsako = window.__beAtsako || []).push(ln); nuimPr(); $('#zaid').classList.add('matosi'); if (frZaid) frZaid(); } }, 15000);   // jei žaidimas neatsilieptų, laikas vis tiek eina ir pora neįstringa
+  };
+  if (pr) { nuimkPr = rodykPriminima(L.kvietimas, pr.sek || 8); sakyk(L.kvietimas); pt = po(() => g() && startas(), (pr.sek || 8) * 1000); } else startas();
+  const fok = () => setTimeout(() => { if (g() && fr && priOk && $('#lang').hidden) fr.focus(); }, 0); document.addEventListener('click', fok); addEventListener('focus', fok);   // po spustelėjimo juostoje klavišai vėl eina į žaidimą
+  valyk = () => { document.removeEventListener('click', fok); removeEventListener('focus', fok); clearInterval(iv); clearTimeout(tt); clearTimeout(ats); clearTimeout(pt); nuimPr(); nuimk(); $('#zaid').style.pointerEvents = ''; ismeskZaidima(); };
 };
 
 /* ─── viena žinutė apie visą Info gynybą ─── */

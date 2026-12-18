@@ -6,9 +6,9 @@ window.TEMPAS = (() => {
   const vert = (l, z) => l === 'pilna' ? (z ? 26 : 18) : (z ? 14 : 8);                                                    // pora tariasi ir spaudžia kartu
   const FIN = [0, 25, 50, 115];                                                                                            // porai: 1 tik „kas patiko“ · 2 be rašymo · 3 su rašymu
   const VISA = 4, ATSARGA = 15, PERTRAUKA = 60;
-  const pam = (l, z, v, k) => k * (PRIM[l] + v * (EILE[l] + vert(l, z))) + (z && l !== 'greita' ? ZAID : 0);
+  const pam = (l, z, v, k) => k * (PRIM[l] + v * (EILE[l] + vert(l, z))) + (z && l !== 'greita' ? ZAID + (z > 1 ? z : 0) : 0);        // z: true – žaidimas; skaičius – žaidimas + tiek sekundžių priminimo prieš jį
   const fin = (lyg, v, k) => k * (VISA + v * FIN[lyg]);
-  /* T — sekundės iki pabaigos; liko — [true/false: ar pamoka turi žaidimą], pirma = dabartinė; pertrauka — ar judesio pertrauka dar laukia */
+  /* T — sekundės iki pabaigos; liko — [false | true | sekundės: ar pamoka turi žaidimą; skaičius = žaidimas su tiek sekundžių priminimo], pirma = dabartinė; pertrauka — ar judesio pertrauka dar laukia */
   function laida({ T, liko, v = 1, k = 1, pertrauka = false, po = '' }) {
     const t = T - ATSARGA - (pertrauka ? PERTRAUKA : 0), vis = l => liko.reduce((a, z) => a + pam(l, z, v, k), 0), P = vis('pilna'), R = vis('trumpa');
     if (P + fin(3, v, k) <= t) return 'pilna';

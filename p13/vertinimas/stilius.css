@@ -252,3 +252,8 @@ main>.apacia#vg{min-height:11rem}
 .pertr .eil>div{font-size:7.5rem;font-weight:900}
 .pertr .didelis{font-size:20rem;line-height:1.1}
 main:has(.pertr)>.apacia{min-height:13rem}
+/* priminimas prieš žaidimą (pirštas spaudžia 1, paskui 2) */
+#prim{position:fixed;inset:0;z-index:5;background:#f7f7f7;color:#1b1440;overflow:hidden}
+#prim canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#prim .eil{position:absolute;left:0;right:0;top:3rem;z-index:1}
+#prim h1{font-size:8.6rem;white-space:nowrap}

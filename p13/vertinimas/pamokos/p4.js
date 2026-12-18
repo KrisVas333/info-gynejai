@@ -1,7 +1,7 @@
 PAMOKOS.p4 = {
   pavadinimas: 'Slaptas žodis',
   pav: 'k1.jpg',
-  zaidimas: { pavadinimas: 'Mistė Runner', failas: 'zaidimai/miste-runner.html', pav: 'zaidimas.jpg', kvietimas: 'kv' },
+  zaidimas: { pavadinimas: 'Mistė Runner', failas: 'zaidimai/miste-runner.html', pav: 'zaidimas.jpg', kvietimas: 'kv', priminimas: { sek: 8 } },   // prieš 60 s: ~8 s pirštas spaudžia 1, paskui 2 (balsas kv grojamas čia, ne žaidimo starte)
   T: {
     k1: { t: 'Kas čia nutiko? Papasakok draugui.', v: 'Kas čia nutiko? Papasakok garsiai.' },
     a1: { t: 'Tada atėjo šešėlis. Ir pasiėmė raktą.', g: 'v-seselis' },
