@@ -1,11 +1,12 @@
 /* ═══ Vienintelė vieta, kurią reikia keisti ═══ */
 window.KONFIG = {
   SIUSTI: true,                        // lentelė bcjr_vertinimas sukurta 2026-12-17
-  versija: 'vertinimas-2026-12-17',
+  versija: 'vertinimas-2026-12-18',    // nuo šios versijos pamokos eina atsitiktine tvarka
   adresas: 'https://iiekmeylpppczicrsxho.supabase.co/rest/v1/',
   raktas: 'sb_publishable_iJC59f30YJm7hU4OwZsLDQ_9FN-ygzF',      // viešas raktas, tas pats kaip žaidimuose: tik rašo
   lentele: 'bcjr_vertinimas',
   vietos: /(\.github\.io|^(www\.)?infogynejai\.lt)$/,            // siunčiama tik iš čia, ne iš failo ir ne iš rėmelio
+  maisyti: true,                       // kiekvienas kompiuteris gauna savo atsitiktinę pamokų tvarką; false = 1, 2, 3…
   lipdukai_min: 5,                     // paskutinės minutės lipdukams ir tėvų testui
   kompiuteriai_min: 1,                 // išjungti ir grįžti
   pertrauka_liko_min: 14,              // judesio pertrauka: 14 min. iki vertinimo pabaigos = pamokos 25:00, visuose kompiuteriuose kartu
