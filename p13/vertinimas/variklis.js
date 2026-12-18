@@ -103,7 +103,7 @@ const tempas = () => TP.tempas(S.faktas, S.laukta), vaiku = () => 1, liko = () =
 const arZ = n => !!P(n).zaidimas && S.ver[n] !== 'greita';
 function parinkLaida(n) {
   const i = S.eil.indexOf(n);
-  S.ver[n] = TP.laida({ T: liko(), liko: S.eil.slice(i).map(x => { const z = P(x).zaidimas; return z ? (z.priminimas ? z.priminimas.sek || 8 : true) : false; }), v: vaiku(), k: tempas(), pertrauka: !S.pertBuvo && S.prad < pertKada() && laik() < pertKada(), po: i ? S.ver[S.eil[i - 1]] : '' });
+  S.ver[n] = TP.laida({ T: liko(), liko: S.eil.slice(i).map(x => { const z = P(x).zaidimas; return z ? (z.priminimas ? z.priminimas.sek || 8 : true) : false; }), v: vaiku(), k: tempas(), pertrauka: laukiaPert(), po: i ? S.ver[S.eil[i - 1]] : '' });
 }
 
 /* ═══ Eilutės: pamokos T → bendras T; „pam:5“ ir „zai:5“ — pavadinimai ═══ */
@@ -198,7 +198,7 @@ function rodyk(i) {
   karta++; Z = zingsniai(); nr = Math.max(0, Math.min(i, Z.length - 1)); kada = laik(); tyla = 0; judejo = kada;
   const n = Z[nr].n, v = Z[nr].vardas; LN = n > 0 && n < 99 ? n : 0; H.m = LN ? md(LN) : '';
   if (LN && v === 'Prisimeni?' && !S.ver[LN]) { parinkLaida(LN); Z = zingsniai(); }
-  if (v === 'Visa Info gynyba') { S.finL.m = TP.finLygis((liko() - 5) / vaiku(), 1, tempas()); Z = zingsniai(); }
+  if (v === 'Visa Info gynyba') { S.finL.m = TP.finLygis((liko() - 5 - (laukiaPert() ? TP.PERTRAUKA : 0)) / vaiku(), 1, tempas()); Z = zingsniai(); }
   $('#kas').innerHTML = ''; $('#eiga').innerHTML = nr ? zemelapis() : '';
   M.className = ''; M.style.animation = 'none'; void M.offsetWidth; M.style.animation = '';
   ruoskis(); saugok();
@@ -352,11 +352,16 @@ function baik() {
 setInterval(() => { if (S.fin && nr > 0 && !baigta && liko() <= 0) baik(); }, Math.max(60, 500 / G));
 
 /* ─── judesio pertrauka: visi kompiuteriai sustoja tą pačią minutę (pabaiga − KONFIG.pertrauka_liko_min) ir rodo į didelį ekraną (Gabrielius 2026-12-17).
-   „Tęsiam“ atsiranda po KONFIG.pertrauka_sek; pats puslapis netęsia. Grįžtam ten, kur sustojom; žaidimas, žaistas > 30 s, nekartojamas. ─── */
-const pertKada = () => S.fin - K.pertrauka_liko_min * 60000;
-function pertrauka() {
+   „Tęsiam“ atsiranda po KONFIG.pertrauka_sek; pats puslapis netęsia. Grįžtam ten, kur sustojom; žaidimas, žaistas > 30 s, nekartojamas.
+   Sustoja VISI: ir vėlai pradėję, ir jau baigę, ir dar nepaspaudę „Pradedam“ (Gabrielius 2026-12-18: 12-18 pertraukos nebuvo, nes visi pradėjo 13:21, o ji buvo 13:20). ─── */
+const pertKada = () => {                      // dar nepradėjus pabaigą sako tvarkaraštis; ne pamokos metu – niekada
+  let f = S.fin; if (!f) { const [t, k] = pabaigosLaikas(); f = k === 'tvarkaraštis' ? t : 0; }
+  return f ? f - K.pertrauka_liko_min * 60000 : Infinity;
+};
+const laukiaPert = () => !S.pertBuvo && laik() < pertKada();
+function pertrauka(nuo = laik()) {
   const i = Z[nr].vardas === 'Žaidimas' && frPr && laik() - frPr > 30000 ? nr + 1 : nr;
-  pamatuok(); S.pertBuvo = true; S.pert = { i, nuo: laik() }; uzdaryk(); rodykPertrauka();
+  pamatuok(); S.pertBuvo = true; S.pert = { i, nuo }; uzdaryk(); rodykPertrauka();
 }
 function rodykPertrauka() {
   tylos(); if (valyk) { const f = valyk; valyk = null; f(); }
@@ -364,9 +369,10 @@ function rodykPertrauka() {
   M.innerHTML = `<div class="pertr"><img src="media/bendra/klaidas.webp" alt="Klaidas"><div>${eil('pertr')}${eil('ekranas', 'div')}<div class="didelis" aria-hidden="true">👀 📺</div></div></div><div class="apacia" id="pa"></div>`;
   const g = gyvas(), i = S.pert.i;
   laikm.push(po(() => { if (!g()) return; $('#pa').innerHTML = mygt('tes', 'tesiam', '▶ '); $('#tes').onclick = () => { cakt(); rodyk(i); }; }, Math.max(0, K.pertrauka_sek * 1000 - (laik() - S.pert.nuo))));
+  if (baigta || !nr) laikm.push(po(() => g() && rodyk(i), 3 * 60000));                                  // baigusi pora galėjo nueiti: ekranas grįžta pats
   sakyk('pertr', 'ekranas');
 }
-setInterval(() => { if (S.fin && nr > 0 && !baigta && !S.pertBuvo && Z[nr].vardas !== 'Pabaiga' && S.prad < pertKada() && laik() >= pertKada() && laik() < pertKada() + 120000) pertrauka(); }, Math.max(60, 250 / G));
+setInterval(() => { if (S.pertBuvo) return; const p = pertKada(), t = laik(); if (t >= p && t < p + K.pertrauka_sek * 1000) pertrauka(p); }, Math.max(60, 250 / G));   // „Tęsiam“ visur atsiranda tą pačią akimirką
 
 /* ─── priminimas prieš žaidimą (Gabrielius 2026-12-18): pirštas spaudžia 1 – Mistė pašoka žemai, spaudžia 2 – aukščiau; du kartus. Pirštas, sprite'ai ir šuolio fizika – iš tools/mr-intro/tutorial.block.html ir miste-runner.html ─── */
 function rodykPriminima(raktas, sek) {
@@ -554,7 +560,7 @@ function meniu() {
       if (S.ver[n] === 'greita') S.ver[n] = 'trumpa'; rodyk(zingsniai().findIndex(z => z.n === n && z.vardas === 'Žaidimas'));
     });
     ant('[data-i]', d => { uzdaryk(); if (!S.fin) { S.prad = laik(); [S.fin, S.kur] = pabaigosLaikas(); } rodyk(+d.i); });
-    $('#prt').onclick = pertrauka; $('#ats').onclick = mentorius; $('#bgl').oninput = e => { bg = e.target.value; };
+    $('#prt').onclick = () => pertrauka(); $('#ats').onclick = mentorius; $('#bgl').oninput = e => { bg = e.target.value; };
     $('#bgok').onclick = () => { N.baigiam = galVal(bg); bg = N.baigiam; if (S.fin) { [S.fin, S.kur] = pabaigosLaikas(); saugok(); } pie(); };
     $('#taik').onclick = () => { N.pamokos = VISOS.filter(n => p.has(n)); N.nuo = nuo; uzdaryk(); ismeskZaidima(); isNaujo(); };
   };

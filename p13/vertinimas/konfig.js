@@ -9,7 +9,7 @@ window.KONFIG = {
   maisyti: true,                       // kiekvienas kompiuteris gauna savo atsitiktinę pamokų tvarką; false = 1, 2, 3…
   lipdukai_min: 5,                     // paskutinės minutės lipdukams ir tėvų testui
   kompiuteriai_min: 1,                 // išjungti ir grįžti
-  pertrauka_liko_min: 14,              // judesio pertrauka: 14 min. iki vertinimo pabaigos = pamokos 25:00, visuose kompiuteriuose kartu
+  pertrauka_liko_min: 5,               // judesio pertrauka visuose kompiuteriuose kartu: 5 min. iki vertinimo pabaigos (kvietimo atgal) = pamokos 34:00
   pertrauka_sek: 60,                   // po kiek atsiranda „Tęsiam“
   be_pamokos_min: 26,                  // atidarius ne pamokos metu
   // Atsarginis tvarkaraštis (perskaitytas iš bcjr_tvarkarastis_v 2026-12-16), jei tinklas neatsako
