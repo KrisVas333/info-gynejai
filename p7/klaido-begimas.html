@@ -334,6 +334,8 @@ function opaqueBox(img){
 }
 ['klaidas-run-1.png','klaidas-run-2.png','klaidas-run-3.png'].forEach(function(n,i){loadTex(n,function(t){t.userData={box:opaqueBox(t.image)};ART.klFrames[i]=t;setupKlSprite();});});
 loadTex('klaidas-jump.png',function(t){t.userData={box:opaqueBox(t.image)};});
+var DUCK=[];['klaidas-duck-run-1.png','klaidas-duck-run-2.png','klaidas-duck-run-3.png'].forEach(function(n,i){loadTex(n,function(t){t.userData={box:opaqueBox(t.image)};DUCK[i]=t;});});   // ducked run (arrow down): left leg back, passing, right leg back
+var DUCK_H=1.5;   // ducked height in metres (standing: 2.2)
 loadTex('dingaile-kauke-nugara.png',function(t){MASKV.back=pixTex(t);setMask('back');});
 loadTex('dingaile-kauke-veidas.png',function(t){MASKV.face=pixTex(t);});
 loadTex('takas.png',function(t){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.NearestFilter;
@@ -1357,10 +1359,12 @@ function place(dtR){
     klaidas.visible=false;sp.visible=true;
     var fr=ART.klFrames.filter(Boolean),tex=fr[Math.floor(P.ph/1.6)%fr.length];
     if(P.y>0.05&&TEX['klaidas-jump.png'])tex=TEX['klaidas-jump.png'];
+    var dk=sl&&!losing&&DUCK[0]&&DUCK[1]&&DUCK[2];if(dk)tex=DUCK[[0,0,1,2,2,1][Math.floor(P.ph/.8)%6]];   // legs keep running
+    P.duck=dk?Math.min(1,(P.duck||0)+dtR*12):0;   // lowers the back in ~0.08 s
     if(losing)tex=fr[0];
     if(sp.material.map!==tex)sp.material.map=tex;
-    var bx=(tex.userData&&tex.userData.box)||{cx:.5,bot:1,h:1},hw=sp.userData.h/bx.h;   // normalise height, anchor at the feet
-    sp.center.set(bx.cx,1-bx.bot);sp.scale.set(hw*aspectOf(tex),hw*(sl?0.55:1),1);
+    var bx=(tex.userData&&tex.userData.box)||{cx:.5,bot:1,h:1},hw=(dk?DUCK_H+(1-P.duck)*.35:sp.userData.h)/bx.h;   // normalise height, anchor at the feet
+    sp.center.set(bx.cx,1-bx.bot);sp.scale.set(hw*aspectOf(tex),hw*(sl&&!dk?0.55:1),1);
     sp.material.color.setScalar(1-.6*S.darkMix);                                  // darkness levels darken the sprite too
     sp.material.rotation=1.45*P.fall;
     sp.position.set(px,P.y+(losing?.15*P.fall:0),pz);
